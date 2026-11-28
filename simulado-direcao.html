@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simu.MS - Simulado 03: Direção Defensiva</title>
+    <style>
+
+:root {
+  --azul-900: #073763;
+  --azul-800: #0b5394;
+  --azul-700: #1769aa;
+  --azul-100: #eaf3fc;
+  --fundo: #f3f7fb;
+  --texto: #182433;
+  --muted: #617184;
+  --borda: #dce5ee;
+  --verde: #18864b;
+  --vermelho: #c73535;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 24px 16px 40px;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--texto);
+  line-height: 1.65;
+  background:
+    radial-gradient(ellipse at top left, rgba(23,105,170,.10), transparent 42%),
+    var(--fundo);
+}
+.barra-tempo {
+  position: sticky;
+  top: 12px;
+  z-index: 1000;
+  max-width: 820px;
+  margin: 0 auto 22px;
+  padding: 14px 20px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 16px;
+  background: linear-gradient(120deg, var(--azul-900), var(--azul-700));
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 28px rgba(7,55,99,.20);
+  font-weight: 700;
+  font-size: .98rem;
+}
+.barra-tempo.alerta {
+  background: linear-gradient(120deg, #9f2020, #d93025);
+  animation: piscar 1s infinite;
+}
+@keyframes piscar { 50% { opacity: .88; } }
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 42px);
+  background: #fff;
+  border: 1px solid rgba(220,229,238,.9);
+  border-top: 6px solid var(--azul-700);
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(22,48,76,.09);
+}
+h1 {
+  margin: 0 0 10px;
+  color: var(--azul-900);
+  text-align: center;
+  font-size: clamp(1.55rem, 4vw, 2.15rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+.subtitulo {
+  max-width: 620px;
+  margin: 0 auto 30px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 1rem;
+}
+.pergunta-bloco {
+  margin: 0 0 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: #fbfdff;
+  transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+.pergunta-bloco:focus-within {
+  border-color: #8bb8e2;
+  box-shadow: 0 0 0 3px rgba(23,105,170,.08);
+}
+.pergunta-texto {
+  margin-bottom: 14px;
+  font-weight: 700;
+  font-size: 1.04rem;
+  line-height: 1.55;
+}
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.opcoes label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 140px;
+  padding: 10px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+.opcoes label:has(input:checked) {
+  border-color: var(--azul-700);
+  background: var(--azul-100);
+}
+.opcoes input[type="radio"] {
+  margin: 0;
+  accent-color: var(--azul-700);
+  transform: scale(1.15);
+  cursor: pointer;
+}
+.btn-enviar {
+  display: block;
+  width: 100%;
+  margin-top: 26px;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(120deg, var(--azul-800), var(--azul-700));
+  color: #fff;
+  font: inherit;
+  font-size: 1.08rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(11,83,148,.20);
+  transition: transform .15s, filter .15s;
+}
+.btn-enviar:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn-enviar:disabled { background: #aab7c4; box-shadow: none; cursor: not-allowed; transform: none; }
+.btn-voltar-inicio {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px 18px;
+  border: 1px solid #b7cde1;
+  border-radius: 12px;
+  background: #f5f9fd;
+  color: var(--azul-800);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background .2s;
+}
+.btn-voltar-inicio:hover { background: var(--azul-100); }
+.correta { background: #effaf3; border-color: #8bc9a3; }
+.incorreta { background: #fff3f2; border-color: #e7a09a; }
+.feedback { margin-top: 12px; font-size: .96rem; }
+.feedback.acerto { color: #126b3c; }
+.feedback.erro { color: #a62929; }
+.explicacao { display: block; margin-top: 5px; color: #344456; font-weight: 400; }
+.modal-fundo {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  padding: 18px;
+  background: rgba(8,24,42,.62);
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px);
+}
+.modal-janela {
+  width: min(450px, 100%);
+  padding: 30px;
+  border: 1px solid var(--borda);
+  border-top: 7px solid var(--azul-700);
+  border-radius: 20px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(0,0,0,.25);
+  animation: aparecer .25s ease;
+}
+@keyframes aparecer { from { transform: translateY(10px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.modal-janela h2 { margin: 0; color: var(--azul-900); }
+.modal-texto { margin: 20px 0; font-size: 1.1rem; line-height: 1.6; }
+.modal-botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.btn-fechar-modal, .btn-modal-voltar {
+  padding: 12px 18px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-fechar-modal { border: 0; background: var(--azul-800); color: #fff; }
+.btn-fechar-modal:hover { background: var(--azul-900); }
+.btn-modal-voltar { border: 1px solid #b7cde1; background: #f5f9fd; color: var(--azul-800); text-decoration: none; }
+.btn-modal-voltar:hover { background: var(--azul-100); }
+@media (max-width: 560px) {
+  body { padding: 12px 10px 28px; }
+  .barra-tempo { top: 6px; padding: 12px 14px; border-radius: 12px; font-size: .88rem; }
+  .container { padding: 22px 16px; border-radius: 16px; }
+  .pergunta-bloco { padding: 17px 15px; }
+  .opcoes { flex-direction: column; }
+  .opcoes label { width: 100%; }
+  .modal-janela { padding: 24px 18px; }
+}
+
+    </style>
+</head>
+<body>
+
+<div class="barra-tempo" id="barra-tempo">
+    <span>Simu.MS — Direção Defensiva</span>
+    <span>Tempo restante: <span id="cronometro">15:00</span></span>
+</div>
+
+<div class="container">
+    <h1>Simulado Direção Defensiva</h1>
+    <p class="subtitulo">Responda às 10 questões sobre prevenção de acidentes e condições adversas e clique em Enviar.</p>
+    
+    <form id="quiz-form">
+        <div id="perguntas-container"></div>
+        <button type="submit" id="btn-enviar" class="btn-enviar">Enviar</button>
+    </form>
+
+    <a href="index.html" class="btn-voltar-inicio">← Voltar para o Início</a>
+</div>
+
+<div id="modal-resultado" class="modal-fundo">
+    <div class="modal-janela">
+        <h2>Resultado do Simulado</h2>
+        <div id="placar-final" class="modal-texto"></div>
+        <div class="modal-botoes">
+            <button type="button" class="btn-fechar-modal" onclick="fecharModal()">Ver Gabarito</button>
+            <a href="index.html" class="btn-modal-voltar">Voltar ao Início</a>
+        </div>
+    </div>
+</div>
+<script>
+    const questoes = [
+        { 
+            pergunta: "1. Os cinco elementos fundamentais da direção defensiva são: Conhecimento, Atenção, Previsão, Decisão e Habilidade.", 
+            resposta: "verdadeiro",
+            explicacao: "Esses são os cinco pilares que permitem ao condutor evitar acidentes mesmo diante de condições adversas ou erros de terceiros."
+        },
+        { 
+            pergunta: "2. Ao dirigir sob neblina ou cerração intensa, o condutor deve utilizar o farol alto para enxergar melhor a via.", 
+            resposta: "falso",
+            explicacao: "O farol alto reflete nas partículas de água da neblina e ofusca a visão do próprio motorista. Deve-se usar o FAROL BAIXO (e farol de ne#AFC3FFblina, se houver)."
+        },
+        { 
+            pergunta: "3. A distância de seguimento (ou segurança) é aquela mantida entre o seu veículo e o que segue imediatamente à sua frente, permitindo parar sem colidir em caso de emergência.", 
+            resposta: "verdadeiro",
+            explicacao: "Em condições normais de pista seca, recomenda-se a 'regra dos dois segundos' para manter essa distância segura."
+        },
+        { 
+            pergunta: "4. Caso o veículo comece a aquaplanar (perder o contato dos pneus com o solo devido à água), o condutor deve frear bruscamente para retomar o controle.", 
+            resposta: "falso",
+            explicacao: "Frear bruscamente trava as rodas e faz o carro derrapar. O correto é tirar o pé do acelerador suavemente e segurar firme o volante até os pneus retomarem o contato."
+        },
+        { 
+            pergunta: "5. O ofuscamento da visão causado pelos faróis altos de um veículo em sentido contrário pode ser amenizado desviando o olhar para a linha de bordo direita da pista.", 
+            resposta: "verdadeiro",
+            explicacao: "Olhar para a faixa branca da direita evita o contato direto com o facho de luz e mantém o veículo alinhado na pista."
+        },
+        { 
+            pergunta: "6. A chamada 'colisão misteriosa' é aquela que envolve apenas um veículo, e o motorista não sabe ou não pode explicar o motivo do acidente.", 
+            resposta: "verdadeiro",
+            explicacao: "Geralmente ocorre por fadiga, sono, uso de celular ou mal súbito, sem a participação direta de outro veículo."
+        },
+        { 
+            pergunta: "7. O encosto de cabeça do banco deve ser ajustado na altura da nuca do ocupante para evitar o 'efeito chicote' em colisões traseiras.", 
+            resposta: "falso",
+            explicacao: "O centro do encosto de cabeça deve ficar alinhado na altura dos OLHOS (ou topo das orelhas), e não na nuca, para proteger a coluna cervical."
+        },
+        { 
+            pergunta: "8. Pneus com pressão abaixo da recomendada pelo fabricante aumentam o consumo de combustível e comprometem a estabilidade do veículo nas curvas.", 
+            resposta: "verdadeiro",
+            explicacao: "Pneus murchos aumentam o atrito com o solo, elevam o gasto de combustível, desgastam as bordas da banda de rodagem e prejudicam a dirigibilidade."
+        },
+        { 
+            pergunta: "9. Ao perceber que está sendo ultrapassado por outro veículo, o condutor defensivo deve acelerar para dificultar a manobra e evitar que o outro carro demore na contramão.", 
+            resposta: "falso",
+            explicacao: "Acelerar quando está sendo ultrapassado é infração grave e extremamente perigoso. O correto é manter a velocidade constante (ou reduzi-la levemente) e facilitar a passagem."
+        },
+        { 
+            pergunta: "10. A direção corretiva exige muito mais esforço e oferece maior risco do que a direção preventiva.", 
+            resposta: "verdadeiro",
+            explicacao: "Na direção preventiva o motorista antecipa os riscos com calma; já na corretiva ele precisa reagir em cima da hora para tentar remediar uma situação de perigo iminente."
+        }
+    ];
+    const container = document.getElementById("perguntas-container");
+    let provaFinalizada = false;
+
+    let tempoRestante = 15 * 60; 
+    const displayCronometro = document.getElementById("cronometro");
+    const barraTempo = document.getElementById("barra-tempo");
+
+    const intervalo = setInterval(() => {
+        if (provaFinalizada) {
+            clearInterval(intervalo);
+            return;
+        }
+
+        tempoRestante--;
+
+        const minutos = Math.floor(tempoRestante / 60);
+        const segundos = tempoRestante % 60;
+        displayCronometro.textContent = `${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
+
+        if (tempoRestante <= 60) {
+            barraTempo.classList.add("alerta");
+        }
+
+        if (tempoRestante <= 0) {
+            clearInterval(intervalo);
+            finalizarProva(true);
+        }
+    }, 1000);
+
+    questoes.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "pergunta-bloco";
+        div.id = `bloco-${index}`;
+
+        div.innerHTML = `
+            <div class="pergunta-texto">${item.pergunta}</div>
+            <div class="opcoes">
+                <label>
+                    <input type="radio" name="q${index}" value="verdadeiro" required> Verdadeiro
+                </label>
+                <label>
+                    <input type="radio" name="q${index}" value="falso"> Falso
+                </label>
+            </div>
+            <div class="feedback" id="feedback-${index}"></div>
+        `;
+        container.appendChild(div);
+    });
+
+    function finalizarProva(tempoEsgotado = false) {
+        if (provaFinalizada) return;
+        provaFinalizada = true;
+        clearInterval(intervalo);
+        barraTempo.classList.remove("alerta");
+
+        let acertos = 0;
+
+        questoes.forEach((item, index) => {
+            const inputMarcado = document.querySelector(`input[name="q${index}"]:checked`);
+            const selecionada = inputMarcado ? inputMarcado.value : null;
+            const bloco = document.getElementById(`bloco-${index}`);
+            const feedback = document.getElementById(`feedback-${index}`);
+            const textoRespostaCerta = item.resposta === "verdadeiro" ? "Verdadeiro" : "Falso";
+
+            document.querySelectorAll(`input[name="q${index}"]`).forEach(input => input.disabled = true);
+
+            if (selecionada === item.resposta) {
+                acertos++;
+                bloco.classList.add("correta");
+                feedback.classList.add("acerto");
+                feedback.innerHTML = `<strong>✔ Correto!</strong> A resposta é: ${textoRespostaCerta}. <span class="explicacao">${item.explicacao}</span>`;
+            } else {
+                bloco.classList.add("incorreta");
+                feedback.classList.add("erro");
+                const avisoNaoRespondida = selecionada === null ? "(Não respondida) " : "";
+                feedback.innerHTML = `<strong>✖ Incorreto!</strong> ${avisoNaoRespondida}A resposta certa é: ${textoRespostaCerta}. <span class="explicacao">${item.explicacao}</span>`;
+            }
+        });
+
+        document.getElementById("btn-enviar").disabled = true;
+        const placar = document.getElementById("placar-final");
+        const modal = document.getElementById("modal-resultado");
+        const status = acertos >= 7 ? "<strong style='color:#137333;'>Aprovado! Parabéns!</strong>" : "<strong style='color:#c5221f;'>Reprovado. Continue estudando!</strong>";
+        const avisoTempo = tempoEsgotado ? "<span style='color:#d93025; font-weight:bold;'>Tempo esgotado! Prova enviada automaticamente.</span><br><br>" : "";
+        
+        placar.innerHTML = `${avisoTempo}Você acertou <strong>${acertos} de ${questoes.length}</strong> questões (70% necessários).<br><br>${status}`;
+        modal.style.display = "flex";
+    }
+
+    function fecharModal() {
+        document.getElementById("modal-resultado").style.display = "none";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("quiz-form").addEventListener("submit", function(event) {
+        event.preventDefault();
+        finalizarProva(false);
+    });
+</script>
+
+</body>
+</html>

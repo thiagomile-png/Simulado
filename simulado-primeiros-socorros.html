@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simu.MS — Simulado 04: Primeiros Socorros</title>
+    <style>
+:root{
+  --navy:#102b46;--navy-2:#173d5e;--blue:#1769aa;--blue-soft:#eaf3fb;
+  --green:#23845b;--green-soft:#eaf5ef;--ink:#182b3b;--muted:#647587;
+  --line:#e2eaf0;--page:#f4f7fa;--white:#fff;--red:#b42318;
+  --shadow:0 12px 34px rgba(16,43,70,.08);--radius:18px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;padding:24px 18px 48px;background:
+  radial-gradient(ellipse at 10% 0%,rgba(35,132,91,.08),transparent 34%),var(--page);
+  color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased
+}
+.barra-tempo{
+  position:sticky;top:12px;z-index:1000;width:min(850px,100%);margin:0 auto 22px;
+  padding:14px 20px;border:1px solid rgba(255,255,255,.12);border-radius:15px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  background:linear-gradient(120deg,var(--navy),var(--navy-2));color:#fff;
+  box-shadow:0 10px 28px rgba(16,43,70,.2);font-weight:750;font-size:.95rem
+}
+#cronometro{font-variant-numeric:tabular-nums;font-size:1.12rem;letter-spacing:.04em}
+.barra-tempo.alerta{background:linear-gradient(120deg,#a32620,#c83c32);animation:piscar 1s infinite}
+@keyframes piscar{50%{filter:brightness(1.08)}}
+.container{
+  width:min(850px,100%);margin:0 auto;padding:clamp(22px,4vw,42px);
+  background:var(--white);border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow)
+}
+h1{margin:0;text-align:center;color:var(--navy);font-size:clamp(1.65rem,4vw,2.25rem);line-height:1.2;letter-spacing:-.04em}
+.subtitulo{max-width:620px;margin:13px auto 30px;text-align:center;color:var(--muted);font-size:.97rem}
+#perguntas-container{display:grid;gap:16px}
+.pergunta-bloco{
+  margin:0;padding:22px;border:1px solid var(--line);border-radius:15px;
+  background:#fbfcfd;transition:border-color .2s,background .2s
+}
+.pergunta-texto{margin-bottom:16px;color:var(--ink);font-size:1rem;font-weight:750;line-height:1.55}
+.opcoes{display:flex;flex-wrap:wrap;gap:10px}
+.opcoes label{
+  display:inline-flex;align-items:center;gap:9px;min-width:145px;padding:11px 15px;
+  border:1px solid #d8e3ec;border-radius:10px;background:#fff;color:var(--navy);
+  cursor:pointer;font-size:.94rem;font-weight:650;transition:background .15s,border-color .15s
+}
+.opcoes label:has(input:checked){background:var(--blue-soft);border-color:#83b5dc}
+.opcoes input[type=radio]{width:17px;height:17px;margin:0;accent-color:var(--blue);cursor:pointer}
+.opcoes input:disabled{cursor:default}
+.btn-enviar{
+  display:block;width:100%;margin-top:24px;padding:15px 20px;border:0;border-radius:12px;
+  background:var(--blue);color:#fff;font:inherit;font-size:1rem;font-weight:800;cursor:pointer;
+  box-shadow:0 7px 16px rgba(23,105,170,.16);transition:background .18s,transform .18s
+}
+.btn-enviar:hover{background:var(--navy)}
+.btn-enviar:active{transform:translateY(1px)}
+.btn-enviar:disabled{background:#aab7c2;box-shadow:none;cursor:not-allowed}
+.btn-voltar-inicio{
+  display:flex;justify-content:center;align-items:center;width:100%;margin-top:13px;padding:13px 18px;
+  border:1px solid #cbd9e5;border-radius:12px;background:#fff;color:var(--navy);
+  font-weight:750;text-decoration:none;transition:background .18s,border-color .18s
+}
+.btn-voltar-inicio:hover{background:var(--blue-soft);border-color:#9dbed8}
+.correta{background:#f0f8f3;border-color:#81c39c}
+.incorreta{background:#fff5f4;border-color:#e6a09a}
+.feedback{margin-top:14px;font-size:.92rem;line-height:1.55}
+.feedback.acerto{color:#176b45}.feedback.erro{color:#a52b24}
+.explicacao{display:block;margin-top:6px;color:#455667;font-weight:450}
+.modal-fundo{
+  display:none;position:fixed;inset:0;z-index:2000;padding:20px;
+  background:rgba(9,27,44,.62);backdrop-filter:blur(5px);
+  justify-content:center;align-items:center
+}
+.modal-janela{
+  width:min(470px,100%);padding:clamp(24px,5vw,36px);border:1px solid var(--line);
+  border-radius:20px;background:#fff;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.24);
+  animation:aparecer .25s ease
+}
+@keyframes aparecer{from{transform:translateY(8px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.modal-janela h2{margin:0;color:var(--navy);font-size:1.55rem;letter-spacing:-.03em}
+.modal-texto{margin:20px 0;color:var(--ink);font-size:1.05rem;line-height:1.65}
+.modal-botoes{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.btn-fechar-modal,.btn-modal-voltar{
+  display:inline-flex;justify-content:center;align-items:center;padding:12px 18px;border:1px solid var(--blue);
+  border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-weight:750;text-decoration:none;cursor:pointer
+}
+.btn-fechar-modal:hover{background:var(--navy);border-color:var(--navy)}
+.btn-modal-voltar{background:#fff;color:var(--blue)}
+.btn-modal-voltar:hover{background:var(--blue-soft)}
+@media(max-width:560px){
+  body{padding:12px 12px 30px}
+  .barra-tempo{top:8px;margin-bottom:14px;padding:12px 14px;border-radius:12px;font-size:.8rem}
+  #cronometro{font-size:1rem}
+  .container{padding:22px 16px;border-radius:17px}
+  .pergunta-bloco{padding:17px}
+  .opcoes{display:grid;grid-template-columns:1fr}
+  .opcoes label{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="barra-tempo" id="barra-tempo">
+    <span>Simu.MS — Primeiros Socorros</span>
+    <span>Tempo restante: <span id="cronometro" aria-live="off">15:00</span></span>
+</div>
+
+<div class="container">
+    <h1>Simulado 04: Primeiros Socorros</h1>
+    <p class="subtitulo">Responda às 10 questões sobre atendimento inicial e segurança em acidentes e clique em Enviar.</p>
+    
+    <form id="quiz-form">
+        <div id="perguntas-container"></div>
+        <button type="submit" id="btn-enviar" class="btn-enviar">Enviar</button>
+    </form>
+
+    <a href="index.html" class="btn-voltar-inicio">← Voltar para o Início</a>
+</div>
+
+<div id="modal-resultado" class="modal-fundo">
+    <div class="modal-janela">
+        <h2>Resultado do Simulado</h2>
+        <div id="placar-final" class="modal-texto"></div>
+        <div class="modal-botoes">
+            <button type="button" class="btn-fechar-modal" onclick="fecharModal()">Ver Gabarito</button>
+            <a href="index.html" class="btn-modal-voltar">Voltar ao Início</a>
+        </div>
+    </div>
+</div>
+<script>
+    const questoes = [
+        { 
+            pergunta: "1. Ao presenciar um acidente com vítima motociclista inconsciente, o socorrista leigo deve retirar imediatamente o capacete para facilitar a respiração.", 
+            resposta: "falso",
+            explicacao: "Nunca se deve retirar o capacete de um motociclista acidentado, pois esse movimento pode agravar uma lesão na coluna cervical."
+        },
+        { 
+            pergunta: "2. Em caso de hemorragia externa intensa em um membro, o procedimento inicial recomendado é fazer compressão direta sobre o ferimento utilizando um pano limpo.", 
+            resposta: "verdadeiro",
+            explicacao: "A pressão direta sobre o local do sangramento com gaze ou pano limpo é a medida mais segura e eficaz para conter hemorragias."
+        },
+        { 
+            pergunta: "3. O telefone de emergência do Serviço de Atendimento Móvel de Urgência (SAMU) é o 192.", 
+            resposta: "verdadeiro",
+            explicacao: "O número 192 aciona o SAMU. Já o Corpo de Bombeiros atende pelo 193 e a Polícia Rodoviária Federal pelo 191."
+        },
+        { 
+            pergunta: "4. Se uma vítima de acidente apresentar um objeto encravado no corpo (como um pedaço de vidro ou ferragem), deve-se puxá-lo rapidamente antes da chegada do resgate.", 
+            resposta: "falso",
+            explicacao: "Jamais retire objetos encravados no corpo da vítima, pois o próprio objeto pode estar contendo uma hemorragia interna."
+        },
+        { 
+            pergunta: "5. Ao sinalizar um acidente em uma via onde a velocidade máxima permitida é de 80 km/h, o triângulo de segurança deve ser posicionado a, no mínimo, 80 passos longos (cerca de 80 metros) do local.", 
+            resposta: "verdadeiro",
+            explicacao: "A regra prática é contar 1 passo longo por cada km/h da velocidade máxima da via (em pista seca e sem curvas). Com chuva ou neblina, essa distância deve ser dobrada."
+        },
+        { 
+            pergunta: "6. Em caso de queimadura na pele da vítima, deve-se aplicar pasta de dente, manteiga ou óleo para aliviar a dor.", 
+            resposta: "falso",
+            explicacao: "Nunca aplique produtos caseiros sobre queimaduras, pois aumentam o risco de infecção. O correto é resfriar apenas com água limpa em temperatura ambiente."
+        },
+        { 
+            pergunta: "7. Não se deve oferecer água, alimentos ou medicamentos a uma vítima de acidente de trânsito enquanto ela aguarda o socorro especializado.", 
+            resposta: "verdadeiro",
+            explicacao: "A vítima pode precisar de cirurgia de emergência (que exige jejum) ou estar com lesões internas, havendo risco de engasgo ou complicações."
+        },
+        { 
+            pergunta: "8. Ao encontrar um veículo acidentado com vazamento de combustível na pista, uma das primeiras medidas de segurança é desligar a chave de ignição do carro e impedir que pessoas fumem por perto.", 
+            resposta: "verdadeiro",
+            explicacao: "Eliminar fontes de faísca e desligar o motor reduz drasticamente o risco de incêndio ou explosão."
+        },
+        { 
+            pergunta: "9. Se a vítima estiver presa nas ferragens mas consciente, o condutor que presta auxílio deve puxá-la pelos braços para colocá-la sentada fora do carro.", 
+            resposta: "falso",
+            explicacao: "Não se deve movimentar a vítima (exceto em risco imediato de incêndio ou explosão), pois há grande risco de lesão na coluna."
+        },
+        { 
+            pergunta: "10. A omissão de socorro a vítimas de acidente de trânsito, quando possível fazê-lo sem risco pessoal, constitui crime previsto no Código de Trânsito Brasileiro.", 
+            resposta: "verdadeiro",
+            explicacao: "Deixar de prestar socorro ou de acionar a autoridade pública quando não há risco pessoal é crime de trânsito (Art. 304 do CTB)."
+        }
+    ];
+    const container = document.getElementById("perguntas-container");
+    let provaFinalizada = false;
+
+    let tempoRestante = 15 * 60; 
+    const displayCronometro = document.getElementById("cronometro");
+    const barraTempo = document.getElementById("barra-tempo");
+
+    const intervalo = setInterval(() => {
+        if (provaFinalizada) {
+            clearInterval(intervalo);
+            return;
+        }
+
+        tempoRestante--;
+
+        const minutos = Math.floor(tempoRestante / 60);
+        const segundos = tempoRestante % 60;
+        displayCronometro.textContent = `${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
+
+        if (tempoRestante <= 60) {
+            barraTempo.classList.add("alerta");
+        }
+
+        if (tempoRestante <= 0) {
+            clearInterval(intervalo);
+            finalizarProva(true);
+        }
+    }, 1000);
+
+    questoes.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "pergunta-bloco";
+        div.id = `bloco-${index}`;
+
+        div.innerHTML = `
+            <div class="pergunta-texto">${item.pergunta}</div>
+            <div class="opcoes">
+                <label>
+                    <input type="radio" name="q${index}" value="verdadeiro" required> Verdadeiro
+                </label>
+                <label>
+                    <input type="radio" name="q${index}" value="falso"> Falso
+                </label>
+            </div>
+            <div class="feedback" id="feedback-${index}"></div>
+        `;
+        container.appendChild(div);
+    });
+
+    function finalizarProva(tempoEsgotado = false) {
+        if (provaFinalizada) return;
+        provaFinalizada = true;
+        clearInterval(intervalo);
+        barraTempo.classList.remove("alerta");
+
+        let acertos = 0;
+
+        questoes.forEach((item, index) => {
+            const inputMarcado = document.querySelector(`input[name="q${index}"]:checked`);
+            const selecionada = inputMarcado ? inputMarcado.value : null;
+            const bloco = document.getElementById(`bloco-${index}`);
+            const feedback = document.getElementById(`feedback-${index}`);
+            const textoRespostaCerta = item.resposta === "verdadeiro" ? "Verdadeiro" : "Falso";
+
+            document.querySelectorAll(`input[name="q${index}"]`).forEach(input => input.disabled = true);
+
+            if (selecionada === item.resposta) {
+                acertos++;
+                bloco.classList.add("correta");
+                feedback.classList.add("acerto");
+                feedback.innerHTML = `<strong>✔ Correto!</strong> A resposta é: ${textoRespostaCerta}. <span class="explicacao">${item.explicacao}</span>`;
+            } else {
+                bloco.classList.add("incorreta");
+                feedback.classList.add("erro");
+                const avisoNaoRespondida = selecionada === null ? "(Não respondida) " : "";
+                feedback.innerHTML = `<strong>✖ Incorreto!</strong> ${avisoNaoRespondida}A resposta certa é: ${textoRespostaCerta}. <span class="explicacao">${item.explicacao}</span>`;
+            }
+        });
+
+        document.getElementById("btn-enviar").disabled = true;
+        const placar = document.getElementById("placar-final");
+        const modal = document.getElementById("modal-resultado");
+        const status = acertos >= 7 ? "<strong style='color:#137333;'>Aprovado! Parabéns!</strong>" : "<strong style='color:#c5221f;'>Reprovado. Continue estudando!</strong>";
+        const avisoTempo = tempoEsgotado ? "<span style='color:#d93025; font-weight:bold;'>Tempo esgotado! Prova enviada automaticamente.</span><br><br>" : "";
+        
+        placar.innerHTML = `${avisoTempo}Você acertou <strong>${acertos} de ${questoes.length}</strong> questões (70% necessários).<br><br>${status}`;
+        modal.style.display = "flex";
+    }
+
+    function fecharModal() {
+        document.getElementById("modal-resultado").style.display = "none";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("quiz-form").addEventListener("submit", function(event) {
+        event.preventDefault();
+        finalizarProva(false);
+    });
+</script>
+
+</body>
+</html>
