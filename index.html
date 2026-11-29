@@ -1,10 +1,6 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<!" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102b46">
-  <meta name="description" content="Prepare-se para a prova teórica de habilitação com os simulados gratuitos do Simu.MS.">
+  <meta name="description"content="Prepare-se para a prova teórica de habilitação com os simulados gratuitos do Simu.MS.">
   <title>Simu.MS — Simulados para a prova teórica</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -380,225 +376,81 @@
       return data;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     // FUNÇÃO ATUALIZADA: identifica corretamente o administrador.
-    async function renderSession(user) {
-      currentUser = user || null;
+            
 
-      $('auth-forms').hidden = !!user;
-      $('logged-area').hidden = !user;
-      $('admin-panel').hidden = true;
+async function renderSession(user) {
+  currentUser = user || null;
 
-      if (!user) {
-        currentRole = 'student';
-        $('courses-list').replaceChildren();
-        $('lessons-panel').hidden = true;
-        $('password-update').hidden = true;
-        return;
-      }
+  $('auth-forms').hidden = !!user;
+  $('logged-area').hidden = !user;
+  $('admin-panel').hidden = true;
 
-      try {
-        const profile = await getProfile(user);
+  if (!user) {
+    currentRole = 'student';
+    $('courses-list').replaceChildren();
+    $('lessons-panel').hidden = true;
+    $('password-update').hidden = true;
+    return;
+  }
 
-        currentRole = String(profile.role || 'student')
-          .trim()
-          .toLowerCase();
+  try {
+    const profile = await getProfile(user);
 
-        $('welcome-user').textContent =
-          'Olá, ' + (profile.full_name || user.email || 'aluno') + '!';
+    currentRole = String(profile.role || '')
+      .trim()
+      .toLowerCase();
 
-        $('user-role').textContent =
-          currentRole === 'admin' ? 'Administrador' : 'Aluno';
+    console.log('DIAGNÓSTICO DE ACESSO:', {
+      emailLogado: user.email,
+      idUsuario: user.id,
+      idPerfil: profile.id,
+      nome: profile.full_name,
+      roleRecebida: profile.role,
+      roleNormalizada: currentRole
+    });
 
-        $('admin-panel').hidden = currentRole !== 'admin';
+    $('welcome-user').textContent =
+      'Olá, ' + (profile.full_name || user.email || 'usuário') + '!';
 
-        await loadCourses();
+    $('user-role').textContent =
+      currentRole === 'admin' ? 'Administrador' : 'Aluno';
 
-        if (currentRole === 'admin') {
-          await loadAdminOptions();
-        }
+    $('admin-panel').hidden = currentRole !== 'admin';
 
-      } catch (error) {
-        showMessage(errorMessage(error), 'error');
-      }
+    showMessage(
+      'Conta: ' + user.email +
+      ' | Perfil recebido: ' + profile.role,
+      'success'
+    );
+
+    await loadCourses();
+
+    if (currentRole === 'admin') {
+      await loadAdminOptions();
     }
 
-    async function loadCourses() {
-      const { data: courses, error } = await supabaseClient
-        .from('courses')
-        .select('*')
-        .eq('published', true)
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-
-      const { data: enrollments, error: enrollError } =
-        await supabaseClient
-          .from('enrollments')
-          .select('course_id,status')
-          .eq('user_id', currentUser.id);
-
-      if (enrollError) throw enrollError;
-
-      const activeIds = new Set(
-        (enrollments || [])
-          .filter((item) =>
-            String(item.status).toLowerCase() === 'active'
-          )
-          .map((item) => item.course_id)
-      );
-
-      const list = $('courses-list');
-      list.replaceChildren();
-
-      if (!courses?.length) {
-        list.textContent = 'Ainda não há cursos publicados.';
-        return;
-      }
-
-      courses.forEach((course) => {
-        const card = document.createElement('article');
-        card.className = 'course-item';
-
-        const title = document.createElement('h3');
-        title.textContent = course.title || 'Curso';
-
-        const description = document.createElement('p');
-        description.textContent =
-          course.description || 'Acesse para ver as aulas.';
-
-        const hasAccess =
-          currentRole === 'admin' || activeIds.has(course.id);
-
-        const status = document.createElement('p');
-        status.textContent =
-          currentRole === 'admin'
-            ? 'Acesso administrativo'
-            : hasAccess
-              ? 'Matrícula ativa'
-              : 'Aguardando matrícula';
-
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className =
-          'auth-btn' + (hasAccess ? '' : ' secondary');
-        button.textContent =
-          hasAccess ? 'Ver aulas' : 'Acesso não liberado';
-        button.disabled = !hasAccess;
-
-        button.addEventListener('click', () => loadLessons(course));
-
-        card.append(title, description, status, button);
-        list.append(card);
-      });
-    }
-
-    async function loadLessons(course) {
-      $('lessons-panel').hidden = false;
-      $('lessons-heading').textContent =
-        'Aulas: ' + (course.title || 'Curso');
-
-      const list = $('lessons-list');
-      list.textContent = 'Carregando aulas...';
-
-      try {
-        const { data, error } = await supabaseClient
-          .from('lessons')
-          .select('*')
-          .eq('course_id', course.id)
-          .order('position', { ascending: true });
-
-        if (error) throw error;
-
-        list.replaceChildren();
-
-        if (!data?.length) {
-          list.textContent =
-            'Este curso ainda não possui aulas cadastradas.';
-          return;
-        }
-
-        data.forEach((lesson) => {
-          const item = document.createElement('article');
-          item.className = 'lesson-item';
-
-          const heading = document.createElement('h3');
-          heading.textContent =
-            (lesson.position ? lesson.position + '. ' : '') +
-            lesson.title;
-
-          item.append(heading);
-
-          if (lesson.content) {
-            const content = document.createElement('p');
-            content.textContent = lesson.content;
-            item.append(content);
-          }
-
-          if (lesson.video_url) {
-            const link = document.createElement('a');
-            link.href = lesson.video_url;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-            link.textContent = 'Assistir à aula';
-            link.className = 'start-link';
-            item.append(link);
-          }
-
-          list.append(item);
-        });
-
-        $('lessons-panel').scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-
-      } catch (error) {
-        list.textContent = errorMessage(error);
-      }
-    }
-
-    async function loadAdminOptions() {
-      const [courseResult, profileResult] = await Promise.all([
-        supabaseClient
-          .from('courses')
-          .select('id,title')
-          .order('title'),
-
-        supabaseClient
-          .from('profiles')
-          .select('id,full_name,role')
-          .order('full_name')
-      ]);
-
-      if (courseResult.error) throw courseResult.error;
-      if (profileResult.error) throw profileResult.error;
-
-      [$('lesson-course'), $('enroll-course')].forEach((select) => {
-        select.replaceChildren(
-          new Option('Selecione um curso', '')
-        );
-
-        (courseResult.data || []).forEach((course) => {
-          select.add(new Option(course.title, course.id));
-        });
-      });
-
-      const students = $('enroll-student');
-      students.replaceChildren(
-        new Option('Selecione um aluno', '')
-      );
-
-      (profileResult.data || [])
-        .filter((profile) =>
-          String(profile.role || '').trim().toLowerCase() !== 'admin'
-        )
-        .forEach((profile) => {
-          students.add(
-            new Option(
-              (profile.full_name || 'Aluno') + ' — ' + profile.id,
-              profile.id
-            )
-          );
+  } catch (error) {
+    console.error('Erro ao identificar perfil:', error);
+    showMessage(errorMessage(error), 'error');
+  }
         });
     }
 
