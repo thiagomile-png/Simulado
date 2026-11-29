@@ -293,36 +293,56 @@
 
   <footer><div class="footer-inner"><div><span class="footer-brand">Simu.MS</span> © 2026 · Ferramenta educativa de apoio à preparação para a CNH em Mato Grosso do Sul.</div><div class="disclaimer"><strong>Informação importante</strong><span>Este site não possui vínculo oficial com o Detran-MS.</span></div></div></footer>
 
-  <script>
+
+<script>
   (() => {
     'use strict';
+
     const SUPABASE_URL = 'https://ylirwapvmvjmrceizlnk.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_CbkVeeESCi8f9u3YCcr2DA_DpOSm9ec';
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    if (!window.supabase?.createClient) {
+      console.error('Biblioteca do Supabase não carregada.');
+      return;
+    }
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
     const $ = (id) => document.getElementById(id);
+
     let currentUser = null;
     let currentRole = 'student';
 
     const accessModal = $('access-modal');
     const openAccessButton = $('open-student-area');
     const closeAccessButton = $('close-student-area');
+
     function openAccessModal() {
       accessModal.hidden = false;
       document.body.classList.add('modal-open');
       closeAccessButton.focus();
     }
+
     function closeAccessModal() {
       accessModal.hidden = true;
       document.body.classList.remove('modal-open');
       openAccessButton.focus();
     }
+
     openAccessButton.addEventListener('click', openAccessModal);
     closeAccessButton.addEventListener('click', closeAccessModal);
+
     accessModal.addEventListener('click', (event) => {
       if (event.target === accessModal) closeAccessModal();
     });
+
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !accessModal.hidden) closeAccessModal();
+      if (event.key === 'Escape' && !accessModal.hidden) {
+        closeAccessModal();
+      }
     });
 
     function showMessage(text, type = '') {
@@ -331,67 +351,142 @@
       el.className = 'auth-message' + (type ? ' ' + type : '');
       el.hidden = !text;
     }
-    function errorMessage(error) { return error?.message || 'Ocorreu um erro. Tente novamente.'; }
-    function setBusy(form, busy) {
-      form.querySelectorAll('button[type="submit"]').forEach((button) => { button.disabled = busy; });
+
+    function errorMessage(error) {
+      return error?.message || 'Ocorreu um erro. Tente novamente.';
     }
+
+    function setBusy(form, busy) {
+      form.querySelectorAll('button[type="submit"]').forEach((button) => {
+        button.disabled = busy;
+      });
+    }
+
     async function getProfile(user) {
-      const { data, error } = await supabaseClient.from('profiles')
-        .select('id,full_name,role').eq('id', user.id).maybeSingle();
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .select('id,full_name,role')
+        .eq('id', user.id)
+        .maybeSingle();
+
       if (error) throw error;
-      if (!data) throw new Error('O perfil do usuário não foi encontrado. Confira o gatilho handle_new_user no Supabase.');
+
+      if (!data) {
+        throw new Error(
+          'Perfil não encontrado. Confira o gatilho handle_new_user no Supabase.'
+        );
+      }
+
       return data;
     }
 
+    // FUNÇÃO ATUALIZADA: identifica corretamente o administrador.
     async function renderSession(user) {
       currentUser = user || null;
+
       $('auth-forms').hidden = !!user;
       $('logged-area').hidden = !user;
       $('admin-panel').hidden = true;
+
       if (!user) {
+        currentRole = 'student';
         $('courses-list').replaceChildren();
         $('lessons-panel').hidden = true;
+        $('password-update').hidden = true;
         return;
       }
+
       try {
         const profile = await getProfile(user);
-        currentRole = profile.role || 'student';
-        $('welcome-user').textContent = 'Olá, ' + (profile.full_name || user.email || 'aluno') + '!';
-        $('user-role').textContent = currentRole === 'admin' ? 'Administrador' : 'Aluno';
+
+        currentRole = String(profile.role || 'student')
+          .trim()
+          .toLowerCase();
+
+        $('welcome-user').textContent =
+          'Olá, ' + (profile.full_name || user.email || 'aluno') + '!';
+
+        $('user-role').textContent =
+          currentRole === 'admin' ? 'Administrador' : 'Aluno';
+
         $('admin-panel').hidden = currentRole !== 'admin';
+
         await loadCourses();
-        if (currentRole === 'admin') await loadAdminOptions();
+
+        if (currentRole === 'admin') {
+          await loadAdminOptions();
+        }
+
       } catch (error) {
         showMessage(errorMessage(error), 'error');
       }
     }
 
     async function loadCourses() {
-      const { data: courses, error } = await supabaseClient.from('courses')
-        .select('*').eq('published', true).order('created_at', { ascending: false });
+      const { data: courses, error } = await supabaseClient
+        .from('courses')
+        .select('*')
+        .eq('published', true)
+        .order('created_at', { ascending: false });
+
       if (error) throw error;
-      const { data: enrollments, error: enrollError } = await supabaseClient.from('enrollments')
-        .select('course_id,status').eq('user_id', currentUser.id);
+
+      const { data: enrollments, error: enrollError } =
+        await supabaseClient
+          .from('enrollments')
+          .select('course_id,status')
+          .eq('user_id', currentUser.id);
+
       if (enrollError) throw enrollError;
-      const activeIds = new Set((enrollments || [])
-        .filter((item) => String(item.status).toLowerCase() === 'active')
-        .map((item) => item.course_id));
+
+      const activeIds = new Set(
+        (enrollments || [])
+          .filter((item) =>
+            String(item.status).toLowerCase() === 'active'
+          )
+          .map((item) => item.course_id)
+      );
+
       const list = $('courses-list');
       list.replaceChildren();
-      if (!courses?.length) { list.textContent = 'Ainda não há cursos publicados.'; return; }
+
+      if (!courses?.length) {
+        list.textContent = 'Ainda não há cursos publicados.';
+        return;
+      }
+
       courses.forEach((course) => {
         const card = document.createElement('article');
         card.className = 'course-item';
-        const title = document.createElement('h3'); title.textContent = course.title || 'Curso';
-        const description = document.createElement('p'); description.textContent = course.description || 'Acesse para ver as aulas.';
-        const hasAccess = currentRole === 'admin' || activeIds.has(course.id);
+
+        const title = document.createElement('h3');
+        title.textContent = course.title || 'Curso';
+
+        const description = document.createElement('p');
+        description.textContent =
+          course.description || 'Acesse para ver as aulas.';
+
+        const hasAccess =
+          currentRole === 'admin' || activeIds.has(course.id);
+
         const status = document.createElement('p');
-        status.textContent = currentRole === 'admin' ? 'Acesso administrativo' : (hasAccess ? 'Matrícula ativa' : 'Aguardando matrícula');
+        status.textContent =
+          currentRole === 'admin'
+            ? 'Acesso administrativo'
+            : hasAccess
+              ? 'Matrícula ativa'
+              : 'Aguardando matrícula';
+
         const button = document.createElement('button');
-        button.type = 'button'; button.className = 'auth-btn' + (hasAccess ? '' : ' secondary');
-        button.textContent = hasAccess ? 'Ver aulas' : 'Acesso não liberado';
+        button.type = 'button';
+        button.className =
+          'auth-btn' + (hasAccess ? '' : ' secondary');
+        button.textContent =
+          hasAccess ? 'Ver aulas' : 'Acesso não liberado';
         button.disabled = !hasAccess;
+
         button.addEventListener('click', () => loadLessons(course));
+
         card.append(title, description, status, button);
         list.append(card);
       });
@@ -399,177 +494,384 @@
 
     async function loadLessons(course) {
       $('lessons-panel').hidden = false;
-      $('lessons-heading').textContent = 'Aulas: ' + (course.title || 'Curso');
-      const list = $('lessons-list'); list.textContent = 'Carregando aulas...';
+      $('lessons-heading').textContent =
+        'Aulas: ' + (course.title || 'Curso');
+
+      const list = $('lessons-list');
+      list.textContent = 'Carregando aulas...';
+
       try {
-        const { data, error } = await supabaseClient.from('lessons').select('*')
-          .eq('course_id', course.id).order('position', { ascending: true });
+        const { data, error } = await supabaseClient
+          .from('lessons')
+          .select('*')
+          .eq('course_id', course.id)
+          .order('position', { ascending: true });
+
         if (error) throw error;
+
         list.replaceChildren();
-        if (!data?.length) { list.textContent = 'Este curso ainda não possui aulas cadastradas.'; return; }
+
+        if (!data?.length) {
+          list.textContent =
+            'Este curso ainda não possui aulas cadastradas.';
+          return;
+        }
+
         data.forEach((lesson) => {
-          const item = document.createElement('article'); item.className = 'lesson-item';
+          const item = document.createElement('article');
+          item.className = 'lesson-item';
+
           const heading = document.createElement('h3');
-          heading.textContent = (lesson.position ? lesson.position + '. ' : '') + lesson.title;
+          heading.textContent =
+            (lesson.position ? lesson.position + '. ' : '') +
+            lesson.title;
+
           item.append(heading);
-          if (lesson.content) { const content = document.createElement('p'); content.textContent = lesson.content; item.append(content); }
+
+          if (lesson.content) {
+            const content = document.createElement('p');
+            content.textContent = lesson.content;
+            item.append(content);
+          }
+
           if (lesson.video_url) {
             const link = document.createElement('a');
-            link.href = lesson.video_url; link.target = '_blank'; link.rel = 'noopener noreferrer';
-            link.textContent = 'Assistir à aula'; link.className = 'start-link'; item.append(link);
+            link.href = lesson.video_url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = 'Assistir à aula';
+            link.className = 'start-link';
+            item.append(link);
           }
+
           list.append(item);
         });
-        $('lessons-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } catch (error) { list.textContent = errorMessage(error); }
+
+        $('lessons-panel').scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+
+      } catch (error) {
+        list.textContent = errorMessage(error);
+      }
     }
 
     async function loadAdminOptions() {
       const [courseResult, profileResult] = await Promise.all([
-        supabaseClient.from('courses').select('id,title').order('title'),
-        supabaseClient.from('profiles').select('id,full_name,role').order('full_name')
+        supabaseClient
+          .from('courses')
+          .select('id,title')
+          .order('title'),
+
+        supabaseClient
+          .from('profiles')
+          .select('id,full_name,role')
+          .order('full_name')
       ]);
+
       if (courseResult.error) throw courseResult.error;
       if (profileResult.error) throw profileResult.error;
+
       [$('lesson-course'), $('enroll-course')].forEach((select) => {
-        select.replaceChildren(new Option('Selecione um curso', ''));
-        (courseResult.data || []).forEach((course) => select.add(new Option(course.title, course.id)));
+        select.replaceChildren(
+          new Option('Selecione um curso', '')
+        );
+
+        (courseResult.data || []).forEach((course) => {
+          select.add(new Option(course.title, course.id));
+        });
       });
+
       const students = $('enroll-student');
-      students.replaceChildren(new Option('Selecione um aluno', ''));
-      (profileResult.data || []).filter((profile) => profile.role !== 'admin').forEach((profile) => {
-        students.add(new Option((profile.full_name || 'Aluno') + ' — ' + profile.id, profile.id));
-      });
+      students.replaceChildren(
+        new Option('Selecione um aluno', '')
+      );
+
+      (profileResult.data || [])
+        .filter((profile) =>
+          String(profile.role || '').trim().toLowerCase() !== 'admin'
+        )
+        .forEach((profile) => {
+          students.add(
+            new Option(
+              (profile.full_name || 'Aluno') + ' — ' + profile.id,
+              profile.id
+            )
+          );
+        });
     }
 
+    // CADASTRO
     $('signup-form').addEventListener('submit', async (event) => {
       event.preventDefault();
-      const form = event.currentTarget; setBusy(form, true); showMessage('');
+
+      const form = event.currentTarget;
+      setBusy(form, true);
+      showMessage('');
+
       try {
         const { data, error } = await supabaseClient.auth.signUp({
           email: $('signup-email').value.trim(),
           password: $('signup-password').value,
-          options: { data: { full_name: $('signup-name').value.trim() } }
+          options: {
+            data: {
+              full_name: $('signup-name').value.trim()
+            }
+          }
         });
+
         if (error) throw error;
+
         form.reset();
+
         if (data.session) {
           await renderSession(data.user);
           showMessage('Cadastro realizado com sucesso!', 'success');
         } else {
-          showMessage('Cadastro recebido. Confirme seu e-mail para ativar a conta.', 'success');
+          showMessage(
+            'Cadastro recebido. Confirme seu e-mail para ativar a conta.',
+            'success'
+          );
         }
-      } catch (error) { showMessage(errorMessage(error), 'error'); }
-      finally { setBusy(form, false); }
+
+      } catch (error) {
+        showMessage(errorMessage(error), 'error');
+      } finally {
+        setBusy(form, false);
+      }
     });
 
+    // LOGIN
     $('login-form').addEventListener('submit', async (event) => {
       event.preventDefault();
-      const form = event.currentTarget; setBusy(form, true); showMessage('');
+
+      const form = event.currentTarget;
+      setBusy(form, true);
+      showMessage('');
+
       try {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-          email: $('login-email').value.trim(), password: $('login-password').value
-        });
+        const { data, error } =
+          await supabaseClient.auth.signInWithPassword({
+            email: $('login-email').value.trim(),
+            password: $('login-password').value
+          });
+
         if (error) throw error;
+
         await renderSession(data.user);
         showMessage('Login realizado com sucesso.', 'success');
-      } catch (error) { showMessage(errorMessage(error), 'error'); }
-      finally { setBusy(form, false); }
+
+      } catch (error) {
+        showMessage(errorMessage(error), 'error');
+      } finally {
+        setBusy(form, false);
+      }
     });
 
+    // RECUPERAÇÃO DE SENHA
     $('forgot-password').addEventListener('click', async () => {
       const email = $('login-email').value.trim();
-      if (!email) { showMessage('Digite seu e-mail no campo de login antes de solicitar a recuperação.', 'error'); $('login-email').focus(); return; }
+
+      if (!email) {
+        showMessage(
+          'Digite seu e-mail no campo de login antes de solicitar a recuperação.',
+          'error'
+        );
+        $('login-email').focus();
+        return;
+      }
+
       try {
-        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin + window.location.pathname + '?reset=1'
-        });
+        const { error } =
+          await supabaseClient.auth.resetPasswordForEmail(email, {
+            redirectTo:
+              window.location.origin +
+              window.location.pathname +
+              '?reset=1'
+          });
+
         if (error) throw error;
-        showMessage('Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.', 'success');
-      } catch (error) { showMessage(errorMessage(error), 'error'); }
+
+        showMessage(
+          'Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.',
+          'success'
+        );
+
+      } catch (error) {
+        showMessage(errorMessage(error), 'error');
+      }
     });
 
+    // SALVAR NOVA SENHA
     $('save-new-password').addEventListener('click', async () => {
       const password = $('new-password').value;
-      if (password.length < 6) { showMessage('A nova senha deve ter pelo menos 6 caracteres.', 'error'); return; }
-      const { error } = await supabaseClient.auth.updateUser({ password });
-      if (error) showMessage(errorMessage(error), 'error');
-      else { $('new-password').value = ''; $('password-update').hidden = true; showMessage('Senha alterada com sucesso.', 'success'); }
+
+      if (password.length < 6) {
+        showMessage(
+          'A nova senha deve ter pelo menos 6 caracteres.',
+          'error'
+        );
+        return;
+      }
+
+      const { error } =
+        await supabaseClient.auth.updateUser({ password });
+
+      if (error) {
+        showMessage(errorMessage(error), 'error');
+      } else {
+        $('new-password').value = '';
+        $('password-update').hidden = true;
+        showMessage('Senha alterada com sucesso.', 'success');
+      }
     });
 
+    // SAIR
     $('logout-btn').addEventListener('click', async () => {
       const { error } = await supabaseClient.auth.signOut();
-      if (error) { showMessage(errorMessage(error), 'error'); return; }
-      currentUser = null; currentRole = 'student'; await renderSession(null);
+
+      if (error) {
+        showMessage(errorMessage(error), 'error');
+        return;
+      }
+
+      currentUser = null;
+      currentRole = 'student';
+
+      await renderSession(null);
       showMessage('Você saiu da sua conta.', 'success');
     });
 
+    // CADASTRAR CURSO
     $('course-form').addEventListener('submit', async (event) => {
       event.preventDefault();
-      const form = event.currentTarget; setBusy(form, true);
+
+      const form = event.currentTarget;
+      setBusy(form, true);
+
       try {
-        const { error } = await supabaseClient.from('courses').insert({
-          title: $('course-title').value.trim(),
-          description: $('course-description').value.trim(),
-          cover_url: $('course-cover').value.trim() || null,
-          published: $('course-published').checked
-        });
+        const { error } = await supabaseClient
+          .from('courses')
+          .insert({
+            title: $('course-title').value.trim(),
+            description: $('course-description').value.trim(),
+            cover_url: $('course-cover').value.trim() || null,
+            published: $('course-published').checked
+          });
+
         if (error) throw error;
-        form.reset(); $('course-published').checked = true;
-        await loadCourses(); await loadAdminOptions();
+
+        form.reset();
+        $('course-published').checked = true;
+
+        await loadCourses();
+        await loadAdminOptions();
+
         showMessage('Curso cadastrado com sucesso.', 'success');
-      } catch (error) { showMessage(errorMessage(error), 'error'); }
-      finally { setBusy(form, false); }
+
+      } catch (error) {
+        showMessage(errorMessage(error), 'error');
+      } finally {
+        setBusy(form, false);
+      }
     });
 
+    // CADASTRAR AULA
     $('lesson-form').addEventListener('submit', async (event) => {
       event.preventDefault();
-      const form = event.currentTarget; setBusy(form, true);
+
+      const form = event.currentTarget;
+      setBusy(form, true);
+
       try {
-        const { error } = await supabaseClient.from('lessons').insert({
-          course_id: $('lesson-course').value,
-          title: $('lesson-title').value.trim(),
-          position: Number($('lesson-position').value) || 1,
-          video_url: $('lesson-video').value.trim() || null,
-          content: $('lesson-content').value.trim()
-        });
+        const { error } = await supabaseClient
+          .from('lessons')
+          .insert({
+            course_id: $('lesson-course').value,
+            title: $('lesson-title').value.trim(),
+            position: Number($('lesson-position').value) || 1,
+            video_url: $('lesson-video').value.trim() || null,
+            content: $('lesson-content').value.trim()
+          });
+
         if (error) throw error;
-        form.reset(); $('lesson-position').value = '1';
+
+        form.reset();
+        $('lesson-position').value = '1';
+
         showMessage('Aula cadastrada com sucesso.', 'success');
-      } catch (error) { showMessage(errorMessage(error), 'error'); }
-      finally { setBusy(form, false); }
+
+      } catch (error) {
+        showMessage(errorMessage(error), 'error');
+      } finally {
+        setBusy(form, false);
+      }
     });
 
+    // MATRICULAR ALUNO
     $('enrollment-form').addEventListener('submit', async (event) => {
       event.preventDefault();
-      const form = event.currentTarget; setBusy(form, true);
+
+      const form = event.currentTarget;
+      setBusy(form, true);
+
       try {
-        const { error } = await supabaseClient.from('enrollments').insert({
-          user_id: $('enroll-student').value,
-          course_id: $('enroll-course').value,
-          status: 'active'
-        });
+        const { error } = await supabaseClient
+          .from('enrollments')
+          .insert({
+            user_id: $('enroll-student').value,
+            course_id: $('enroll-course').value,
+            status: 'active'
+          });
+
         if (error) throw error;
-        showMessage('Matrícula criada e acesso liberado.', 'success');
-      } catch (error) { showMessage(errorMessage(error), 'error'); }
-      finally { setBusy(form, false); }
+
+        showMessage(
+          'Matrícula criada e acesso liberado.',
+          'success'
+        );
+
+      } catch (error) {
+        showMessage(errorMessage(error), 'error');
+      } finally {
+        setBusy(form, false);
+      }
     });
 
+    // INICIALIZAÇÃO
     async function init() {
-      if (!window.supabase?.createClient) { showMessage('Não foi possível carregar a biblioteca do Supabase. Verifique sua conexão.', 'error'); return; }
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      await renderSession(session?.user || null);
+      const { data, error } =
+        await supabaseClient.auth.getSession();
+
+      if (error) {
+        showMessage(errorMessage(error), 'error');
+        return;
+      }
+
+      await renderSession(data.session?.user || null);
+
       if (new URLSearchParams(window.location.search).has('reset')) {
         $('password-update').hidden = false;
-        showMessage('Defina sua nova senha no campo acima.', 'success');
+        showMessage(
+          'Defina sua nova senha no campo acima.',
+          'success'
+        );
       }
-      supabaseClient.auth.onAuthStateChange((_event, sessionNow) => {
-        // Evita operações de banco dentro do callback síncrono do Auth.
-        Promise.resolve().then(() => renderSession(sessionNow?.user || null));
-      });
+
+      supabaseClient.auth.onAuthStateChange(
+        (_event, sessionNow) => {
+          Promise.resolve().then(() =>
+            renderSession(sessionNow?.user || null)
+          );
+        }
+      );
     }
+
     init();
+
   })();
-  </script>
+</script>
+
 </body>
 </html>
