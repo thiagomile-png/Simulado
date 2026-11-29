@@ -6,566 +6,570 @@
   <meta name="theme-color" content="#102b46">
   <meta name="description" content="Prepare-se para a prova teórica de habilitação com os simulados gratuitos do Simu.MS.">
   <title>Simu.MS — Simulados para a prova teórica</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       color-scheme: light;
-      --navy: #102b46;
-      --navy-2: #173d5e;
-      --blue: #1769aa;
-      --blue-soft: #eaf3fb;
-      --green: #23845b;
-      --green-soft: #eaf5ef;
-      --ink: #182b3b;
-      --muted: #647587;
-      --line: #e2eaf0;
-      --surface: #fff;
-      --page: #f4f7fa;
-      --radius: 18px;
+      --navy: #102b46; --navy-2: #173d5e; --blue: #1769aa;
+      --blue-soft: #eaf3fb; --green: #23845b; --green-soft: #eaf5ef;
+      --ink: #182b3b; --muted: #647587; --line: #e2eaf0;
+      --surface: #fff; --page: #f4f7fa; --radius: 18px;
       --shadow: 0 12px 34px rgba(16, 43, 70, .07);
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      background: var(--page);
-      color: var(--ink);
+      margin: 0; background: var(--page); color: var(--ink);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-                   "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
-    .topbar {
-      background: var(--navy);
-      color: #eaf3fa;
-      padding: 9px 20px;
-      text-align: center;
-      font-size: .82rem;
-      letter-spacing: .015em;
-    }
+    .topbar { background: var(--navy); color: #eaf3fa; padding: 9px 20px; text-align: center; font-size: .82rem; letter-spacing: .015em; }
     .topbar strong { color: #fff; font-weight: 650; }
     .site-header {
-      background:
-        radial-gradient(ellipse at 85% 0%, rgba(88, 168, 130, .20), transparent 42%),
+      background: radial-gradient(ellipse at 85% 0%, rgba(88,168,130,.20), transparent 42%),
         linear-gradient(135deg, #eaf4ee 0%, #f3f8f5 58%, #e8f1f8 100%);
-      border-bottom: 1px solid #dce8e1;
-      padding: 28px 22px 58px;
+      border-bottom: 1px solid #dce8e1; padding: 28px 22px 58px;
     }
-    .header-inner, main, .footer-inner {
-      width: min(1120px, 100%);
-      margin-inline: auto;
-    }
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 26px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      color: var(--navy);
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -.035em;
-      text-decoration: none;
-    }
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      color: white;
-      background: linear-gradient(145deg, var(--blue), var(--navy));
-      box-shadow: 0 6px 15px rgba(23, 105, 170, .2);
-    }
+    .header-inner, main, .footer-inner { width: min(1120px, 100%); margin-inline: auto; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 26px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--navy); font-size: 1.15rem; font-weight: 800; letter-spacing: -.035em; text-decoration: none; }
+    .brand-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: white; background: linear-gradient(145deg, var(--blue), var(--navy)); box-shadow: 0 6px 15px rgba(23,105,170,.2); }
     .brand-mark svg { width: 23px; height: 23px; }
-    .header-note {
-      color: #527064;
-      font-size: .82rem;
-      font-weight: 650;
-    }
-    .banner-wrap {
-      max-width: 1000px;
-      margin-inline: auto;
-      overflow: hidden;
-      border: 5px solid rgba(255,255,255,.85);
-      border-radius: 22px;
-      background: #fff;
-      box-shadow: 0 18px 46px rgba(16,43,70,.13);
-    }
-    .banner-wrap img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 340px;
-      object-fit: cover;
-    }
-    main {
-      position: relative;
-      /* Encosta a faixa social na base do banner, sem cobrir seu conteúdo. */
-      margin-top: -58px;
-      padding: 0 22px 64px;
-    }
-    .intro {
-      padding: clamp(24px, 4vw, 42px);
-      margin: 0 0 42px;
-      background: var(--surface);
-      border: 1px solid rgba(226,234,240,.9);
-      border-radius: var(--radius);
-      border-top-left-radius: 0;
-      border-top-right-radius: 0;
-      box-shadow: var(--shadow);
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 12px;
-      color: var(--green);
-      font-size: .76rem;
-      font-weight: 800;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 22px;
-      height: 2px;
-      border-radius: 99px;
-      background: var(--green);
-    }
-    h1 {
-      max-width: 760px;
-      margin: 0;
-      color: var(--navy);
-      font-size: clamp(1.8rem, 4vw, 2.65rem);
-      line-height: 1.14;
-      letter-spacing: -.045em;
-    }
-    .intro-copy {
-      max-width: 760px;
-      margin: 15px 0 28px;
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .stat {
-      min-width: 0;
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      background: #fbfcfd;
-    }
-    .stat-label {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--muted);
-      font-size: .78rem;
-      font-weight: 650;
-    }
-    .stat-value {
-      display: block;
-      color: var(--navy);
-      font-size: .98rem;
-      font-weight: 800;
-      line-height: 1.35;
-    }
-    .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 18px;
-      margin: 0 0 20px;
-    }
-    .section-head h2 {
-      margin: 0;
-      color: var(--navy);
-      font-size: clamp(1.35rem, 3vw, 1.75rem);
-      letter-spacing: -.035em;
-      line-height: 1.25;
-    }
-    .section-head p {
-      margin: 7px 0 0;
-      color: var(--muted);
-      font-size: .93rem;
-    }
-    .module-count {
-      flex: 0 0 auto;
-      padding: 7px 12px;
-      border: 1px solid #d6e8dd;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: #206b4b;
-      font-size: .8rem;
-      font-weight: 750;
-    }
-    .simulados-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .simulado-card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      box-shadow: 0 5px 18px rgba(16,43,70,.035);
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-    }
-    .simulado-card:hover {
-      transform: translateY(-3px);
-      border-color: #c3d8e8;
-      box-shadow: 0 14px 30px rgba(16,43,70,.09);
-    }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .module-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--blue);
-      font-size: .76rem;
-      font-weight: 800;
-      letter-spacing: .055em;
-      text-transform: uppercase;
-    }
-    .module-tag::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-    .duration {
-      color: var(--muted);
-      font-size: .79rem;
-      font-weight: 650;
-      white-space: nowrap;
-    }
-    .simulado-card h3 {
-      margin: 0 0 9px;
-      color: var(--navy);
-      font-size: 1.17rem;
-      letter-spacing: -.02em;
-      line-height: 1.35;
-    }
-    .simulado-card p {
-      flex: 1;
-      margin: 0 0 23px;
-      color: var(--muted);
-      font-size: .92rem;
-    }
-    .start-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 48px;
-      padding: 12px 16px;
-      border: 1px solid var(--blue);
-      border-radius: 11px;
-      background: var(--blue);
-      color: #fff;
-      font-size: .91rem;
-      font-weight: 750;
-      text-decoration: none;
-      transition: background .18s ease, border-color .18s ease, transform .18s ease;
-    }
-    .start-link:hover {
-      background: var(--navy);
-      border-color: var(--navy);
-    }
+    .header-note { color: #527064; font-size: .82rem; font-weight: 650; }
+    .banner-wrap { max-width: 1000px; margin-inline: auto; overflow: hidden; border: 5px solid rgba(255,255,255,.85); border-radius: 22px; background: #fff; box-shadow: 0 18px 46px rgba(16,43,70,.13); }
+    .banner-wrap img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; }
+    main { position: relative; margin-top: -58px; padding: 0 22px 64px; }
+    .intro { padding: clamp(24px,4vw,42px); margin: 0 0 42px; background: var(--surface); border: 1px solid rgba(226,234,240,.9); border-radius: var(--radius); border-top-left-radius: 0; border-top-right-radius: 0; box-shadow: var(--shadow); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; color: var(--green); font-size: .76rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 99px; background: var(--green); }
+    h1 { max-width: 760px; margin: 0; color: var(--navy); font-size: clamp(1.8rem,4vw,2.65rem); line-height: 1.14; letter-spacing: -.045em; }
+    .intro-copy { max-width: 760px; margin: 15px 0 28px; color: var(--muted); font-size: 1.02rem; }
+    .stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+    .stat { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #fbfcfd; }
+    .stat-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: .78rem; font-weight: 650; }
+    .stat-value { display: block; color: var(--navy); font-size: .98rem; font-weight: 800; line-height: 1.35; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 0 0 20px; }
+    .section-head h2 { margin: 0; color: var(--navy); font-size: clamp(1.35rem,3vw,1.75rem); letter-spacing: -.035em; line-height: 1.25; }
+    .section-head p { margin: 7px 0 0; color: var(--muted); font-size: .93rem; }
+    .module-count { flex: 0 0 auto; padding: 7px 12px; border: 1px solid #d6e8dd; border-radius: 999px; background: var(--green-soft); color: #206b4b; font-size: .8rem; font-weight: 750; }
+    .simulados-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+    .simulado-card { display: flex; flex-direction: column; min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 0 5px 18px rgba(16,43,70,.035); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .simulado-card:hover { transform: translateY(-3px); border-color: #c3d8e8; box-shadow: 0 14px 30px rgba(16,43,70,.09); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .module-tag { display: inline-flex; align-items: center; gap: 7px; color: var(--blue); font-size: .76rem; font-weight: 800; letter-spacing: .055em; text-transform: uppercase; }
+    .module-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .duration { color: var(--muted); font-size: .79rem; font-weight: 650; white-space: nowrap; }
+    .simulado-card h3 { margin: 0 0 9px; color: var(--navy); font-size: 1.17rem; letter-spacing: -.02em; line-height: 1.35; }
+    .simulado-card p { flex: 1; margin: 0 0 23px; color: var(--muted); font-size: .92rem; }
+    .start-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 12px 16px; border: 1px solid var(--blue); border-radius: 11px; background: var(--blue); color: #fff; font-size: .91rem; font-weight: 750; text-decoration: none; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+    .start-link:hover { background: var(--navy); border-color: var(--navy); }
     .start-link:active { transform: scale(.99); }
     .start-link svg { width: 18px; height: 18px; flex: 0 0 auto; }
-    a:focus-visible {
-      outline: 3px solid #f4bd50;
-      outline-offset: 3px;
-    }
-    footer {
-      border-top: 1px solid var(--line);
-      background: #fff;
-      padding: 26px 22px;
-    }
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      color: var(--muted);
-      font-size: .85rem;
-    }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid #f4bd50; outline-offset: 3px; }
+    footer { border-top: 1px solid var(--line); background: #fff; padding: 26px 22px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .85rem; }
     .footer-brand { color: var(--navy); font-weight: 800; }
     .disclaimer { text-align: right; }
     .disclaimer span { display: block; margin-top: 3px; font-size: .8rem; }
-
-    @media (max-width: 760px) {
-      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .simulados-grid { grid-template-columns: 1fr; }
-      .section-head { align-items: flex-start; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
-      .disclaimer { text-align: left; }
-    }
-    @media (max-width: 480px) {
-      .topbar { padding-inline: 14px; font-size: .75rem; }
-      .site-header { padding: 20px 14px 48px; }
-      main { margin-top: -48px; }
-      .brand-row { margin-bottom: 20px; }
-      .header-note { display: none; }
-      .banner-wrap { border-width: 3px; border-radius: 15px; }
-      main { padding-inline: 14px; padding-bottom: 42px; }
-      .intro { padding: 23px 18px; margin-bottom: 32px; }
-      .stats { gap: 9px; }
-      .stat { padding: 13px; }
-      .stat-value { font-size: .9rem; }
-      .section-head { flex-direction: column; gap: 12px; }
-      .simulado-card { padding: 20px; }
-      .card-top { align-items: flex-start; flex-direction: column; gap: 7px; margin-bottom: 14px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
-    }
-
-    .social-links {
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 8px;
-      position: relative;
-      z-index: 2;
-      border: 1px solid rgba(226,234,240,.95);
-      border-radius: 16px 16px 0 0;
-      background: #fff;
-      box-shadow: 0 8px 24px rgba(16,43,70,.08);
-    }
-    .social-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      min-width: 0;
-      min-height: 48px;
-      flex: 1 1 0;
-      padding: 10px 14px;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      color: #fff;
-      font: inherit;
-      font-size: .9rem;
-      font-weight: 750;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 3px 9px rgba(16,43,70,.10);
-      transition: transform .18s ease, filter .18s ease;
-    }
+    .social-links { display: flex; align-items: stretch; justify-content: center; gap: 8px; width: 100%; margin: 0 auto; padding: 8px; position: relative; z-index: 2; border: 1px solid rgba(226,234,240,.95); border-radius: 16px 16px 0 0; background: #fff; box-shadow: 0 8px 24px rgba(16,43,70,.08); }
+    .social-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 0; min-height: 48px; flex: 1 1 0; padding: 10px 14px; border: 1px solid transparent; border-radius: 10px; color: #fff; font: inherit; font-size: .9rem; font-weight: 750; text-decoration: none; cursor: pointer; box-shadow: 0 3px 9px rgba(16,43,70,.10); transition: transform .18s ease, filter .18s ease; }
     .social-button:hover { transform: translateY(-1px); filter: brightness(.96); }
     .social-button:active { transform: translateY(0); }
     .social-button svg { width: 20px; height: 20px; flex: 0 0 auto; }
     .social-button span { min-width: 0; text-align: center; }
     .social-facebook { background: #1877f2; }
-    .social-instagram { background: linear-gradient(135deg, #833ab4, #e1306c 55%, #f77737); }
+    .social-instagram { background: linear-gradient(135deg,#833ab4,#e1306c 55%,#f77737); }
     .social-whatsapp { background: #168b52; }
-    .social-button:focus-visible { outline: 3px solid #f4bd50; outline-offset: 2px; }
-    @media (max-width: 480px) {
-      .social-links { gap: 6px; padding: 6px; }
-      .social-button { min-height: 44px; gap: 5px; padding: 8px 5px; font-size: .76rem; }
-      .social-button svg { width: 18px; height: 18px; }
+    .auth-area, .student-area, .admin-area { margin: 0; padding: clamp(20px,3vw,30px); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .student-entry-wrap { display:flex; justify-content:center; margin: 0 0 28px; }
+    .student-entry-button { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:50px; padding:12px 24px; border:0; border-radius:12px; background:linear-gradient(135deg,var(--green),#176b49); color:#fff; font:inherit; font-weight:800; cursor:pointer; box-shadow:0 8px 20px rgba(35,132,91,.2); }
+    .student-entry-button:hover { filter:brightness(.96); transform:translateY(-1px); }
+    .access-modal { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(8,24,39,.68); overflow-y:auto; }
+    .access-modal[hidden] { display:none !important; }
+    .access-modal-dialog { position:relative; width:min(760px,100%); max-height:calc(100vh - 36px); overflow-y:auto; border-radius:20px; }
+    .access-modal-close { position:sticky; top:10px; float:right; z-index:2; width:40px; height:40px; margin:10px 10px -50px 0; border:0; border-radius:50%; background:#edf2f6; color:var(--navy); font-size:1.5rem; line-height:1; cursor:pointer; }
+    body.modal-open { overflow:hidden; }
+    @media (max-width:480px) { .access-modal { padding:10px; } .access-modal-dialog { max-height:calc(100vh - 20px); } .student-entry-button { width:100%; } }
+    .auth-area h2, .student-area h2, .admin-area h2 { margin: 0 0 8px; color: var(--navy); }
+    .auth-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .auth-field { display: flex; flex-direction: column; gap: 6px; }
+    .auth-field.full { grid-column: 1 / -1; }
+    .auth-field label { color: var(--ink); font-size: .88rem; font-weight: 700; }
+    .auth-field input:not([type=checkbox]), .auth-field textarea, .auth-field select { width: 100%; min-height: 46px; padding: 11px 12px; border: 1px solid #cbd8e2; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; }
+    .auth-field textarea { min-height: 90px; resize: vertical; }
+    .auth-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .auth-btn { min-height: 44px; padding: 10px 17px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font: inherit; font-weight: 750; cursor: pointer; }
+    .auth-btn.secondary { background: #eaf3fb; color: var(--navy); border: 1px solid #cbddeb; }
+    .auth-btn:disabled { opacity: .6; cursor: wait; }
+    .auth-message { margin: 12px 0 0; padding: 10px 12px; border-radius: 9px; background: #f1f5f8; color: var(--ink); overflow-wrap: anywhere; }
+    .auth-message.error { background: #fff0f0; color: #9b2525; }
+    .auth-message.success { background: #eaf5ef; color: #206b4b; }
+    .auth-userbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+    .course-list, .lesson-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:16px; }
+    .course-item, .lesson-item { min-width:0; padding:17px; border:1px solid var(--line); border-radius:13px; background:#fbfcfd; }
+    .course-item h3, .lesson-item h3 { margin:0 0 7px; color:var(--navy); }
+    .course-item p, .lesson-item p { color:var(--muted); overflow-wrap:anywhere; white-space:pre-wrap; }
+    .admin-block { margin-top:24px; padding-top:20px; border-top:1px solid var(--line); }
+    .admin-block h3 { color:var(--navy); }
+    .small-note { color:var(--muted); font-size:.85rem; }
+    [hidden] { display:none !important; }
+    @media (max-width:760px) {
+      .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .simulados-grid { grid-template-columns:1fr; }
+      .section-head { align-items:flex-start; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+      .disclaimer { text-align:left; }
     }
-    @media (max-width: 350px) {
-      .social-button { gap: 3px; padding-inline: 3px; font-size: .68rem; }
-      .social-button svg { width: 16px; height: 16px; }
+    @media (max-width:650px) { .auth-grid, .course-list, .lesson-list { grid-template-columns:1fr; } .auth-field.full { grid-column:auto; } }
+    @media (max-width:480px) {
+      .topbar { padding-inline:14px; font-size:.75rem; }
+      .site-header { padding:20px 14px 48px; }
+      main { margin-top:-48px; padding-inline:14px; padding-bottom:42px; }
+      .brand-row { margin-bottom:20px; }
+      .header-note { display:none; }
+      .banner-wrap { border-width:3px; border-radius:15px; }
+      .intro { padding:23px 18px; margin-bottom:32px; }
+      .stats { gap:9px; }
+      .stat { padding:13px; }
+      .stat-value { font-size:.9rem; }
+      .section-head { flex-direction:column; gap:12px; }
+      .simulado-card { padding:20px; }
+      .card-top { align-items:flex-start; flex-direction:column; gap:7px; margin-bottom:14px; }
+      .social-links { gap:6px; padding:6px; }
+      .social-button { min-height:44px; gap:5px; padding:8px 5px; font-size:.76rem; }
+      .social-button svg { width:18px; height:18px; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .social-button:hover,
-      .social-button:active { transform: none; }
-    }
+    @media (max-width:350px) { .social-button { gap:3px; padding-inline:3px; font-size:.68rem; } .social-button svg { width:16px; height:16px; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } .social-button:hover,.social-button:active { transform:none; } }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <strong>Preparação gratuita</strong> para a prova teórica • Conteúdo de apoio baseado no CTB
-  </div>
-
+  <div class="topbar"><strong>Preparação gratuita</strong> para a prova teórica • Conteúdo de apoio baseado no CTB</div>
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-row">
         <a class="brand" href="#" aria-label="Simu.MS — página inicial">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M5 18.5 7.1 6.8A2.3 2.3 0 0 1 9.4 5h5.2a2.3 2.3 0 0 1 2.3 1.8L19 18.5M4 15h16M7 19h10M8.2 9.2h7.6M9 12.2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18.5 7.1 6.8A2.3 2.3 0 0 1 9.4 5h5.2a2.3 2.3 0 0 1 2.3 1.8L19 18.5M4 15h16M7 19h10M8.2 9.2h7.6M9 12.2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span>Simu.MS</span>
         </a>
         <span class="header-note">Sua preparação começa aqui</span>
       </div>
-      <div class="banner-wrap">
-        <img src="banner-simums.png" alt="Simu.MS — plataforma de simulados para a prova teórica do Detran-MS">
-      </div>
+      <div class="banner-wrap"><img src="banner-simums.png" alt="Simu.MS — plataforma de simulados para a prova teórica do Detran-MS"></div>
     </div>
   </header>
 
   <main>
-
     <nav class="social-links" aria-label="Redes sociais e compartilhamento">
-      <a class="social-button social-facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.4 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H6.8v3.2h2.9V21h3.7z"/></svg>
-        <span>Facebook</span>
-      </a>
-      <a class="social-button social-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-        <span>Instagram</span>
-      </a>
-      <a class="social-button social-whatsapp" href="https://wa.me/?text=Conhe%C3%A7a%20o%20Simu.MS%3A%20" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no WhatsApp" onclick="this.href='https://wa.me/?text='+encodeURIComponent('Conheça o Simu.MS: '+window.location.href)">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 12 23h.1A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.8 9.8 0 1 1 12 21Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a13.2 13.2 0 0 0 5.1 4.5c.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4s.2-1.3.2-1.4-.2-.3-.5-.5Z"/></svg>
-        <span>Compartilhar</span>
-      </a>
+      <a class="social-button social-facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.4 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H6.8v3.2h2.9V21h3.7z"/></svg><span>Facebook</span></a>
+      <a class="social-button social-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+      <a class="social-button social-whatsapp" href="https://wa.me/?text=Conhe%C3%A7a%20o%20Simu.MS%3A%20" target="_blank" rel="noopener noreferrer" aria-label="Compartilhar no WhatsApp" onclick="this.href='https://wa.me/?text='+encodeURIComponent('Conheça o Simu.MS: '+window.location.href)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 12 23h.1A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.8 9.8 0 1 1 12 21Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a13.2 13.2 0 0 0 5.1 4.5c.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4s.2-1.3.2-1.4-.2-.3-.5-.5Z"/></svg><span>Compartilhar</span></a>
     </nav>
+
     <section class="intro" aria-labelledby="welcome-title">
       <p class="eyebrow">Estude com confiança</p>
       <h1 id="welcome-title">Prepare-se para a prova teórica da CNH</h1>
-      <p class="intro-copy">
-        Pratique com simulados organizados por tema, revise os principais conteúdos de trânsito
-        e acompanhe seu desempenho ao finalizar cada teste.
-      </p>
+      <p class="intro-copy">Pratique com simulados organizados por tema, revise os principais conteúdos de trânsito e acompanhe seu desempenho ao finalizar cada teste.</p>
       <div class="stats" aria-label="Informações dos simulados">
-        <div class="stat">
-          <span class="stat-label">Tempo por simulado</span>
-          <span class="stat-value">15 minutos</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Questões</span>
-          <span class="stat-value">10 por teste</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Aproveitamento</span>
-          <span class="stat-value">70% para aprovação</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Ao finalizar</span>
-          <span class="stat-value">Gabarito comentado</span>
-        </div>
+        <div class="stat"><span class="stat-label">Tempo por simulado</span><span class="stat-value">15 minutos</span></div>
+        <div class="stat"><span class="stat-label">Questões</span><span class="stat-value">10 por teste</span></div>
+        <div class="stat"><span class="stat-label">Aproveitamento</span><span class="stat-value">70% para aprovação</span></div>
+        <div class="stat"><span class="stat-label">Ao finalizar</span><span class="stat-value">Gabarito comentado</span></div>
       </div>
     </section>
 
-    <section aria-labelledby="simulados-title">
-      <div class="section-head">
-        <div>
-          <h2 id="simulados-title">Escolha seu simulado</h2>
-          <p>Selecione um módulo e comece a praticar.</p>
+    <div class="student-entry-wrap">
+      <button class="student-entry-button" id="open-student-area" type="button" aria-haspopup="dialog" aria-controls="access-modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Área do aluno · Entrar ou cadastrar
+      </button>
+    </div>
+
+    <!-- Login, cadastro e cursos aparecem somente quando o botão Área do aluno é acionado. -->
+    <div class="access-modal" id="access-modal" hidden>
+      <div class="access-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="access-title">
+        <button class="access-modal-close" id="close-student-area" type="button" aria-label="Fechar janela">×</button>
+        <section class="auth-area" id="area-acesso" aria-labelledby="access-title">
+      <h2 id="access-title">Área do aluno</h2>
+      <p class="small-note">Cadastre-se ou entre para acessar os cursos e aulas disponíveis.</p>
+      <div id="auth-forms">
+        <form id="signup-form">
+          <h3>Criar conta</h3>
+          <div class="auth-grid">
+            <div class="auth-field"><label for="signup-name">Nome completo</label><input id="signup-name" type="text" autocomplete="name" required maxlength="120"></div>
+            <div class="auth-field"><label for="signup-email">E-mail</label><input id="signup-email" type="email" autocomplete="email" required></div>
+            <div class="auth-field"><label for="signup-password">Senha (mínimo 6 caracteres)</label><input id="signup-password" type="password" autocomplete="new-password" minlength="6" required></div>
+          </div>
+          <div class="auth-actions"><button class="auth-btn" type="submit">Criar cadastro</button></div>
+        </form>
+        <div class="admin-block">
+          <form id="login-form">
+            <h3>Já tenho cadastro</h3>
+            <div class="auth-grid">
+              <div class="auth-field"><label for="login-email">E-mail</label><input id="login-email" type="email" autocomplete="email" required></div>
+              <div class="auth-field"><label for="login-password">Senha</label><input id="login-password" type="password" autocomplete="current-password" required></div>
+            </div>
+            <div class="auth-actions"><button class="auth-btn" type="submit">Entrar</button><button class="auth-btn secondary" id="forgot-password" type="button">Esqueci minha senha</button></div>
+          </form>
         </div>
-        <span class="module-count">6 módulos disponíveis</span>
       </div>
 
+      <div id="logged-area" hidden>
+        <div class="auth-userbar">
+          <div><strong id="welcome-user">Bem-vindo!</strong><div class="small-note" id="user-role"></div></div>
+          <button class="auth-btn secondary" id="logout-btn" type="button">Sair da conta</button>
+        </div>
+        <div id="password-update" hidden class="admin-block">
+          <h3>Definir nova senha</h3>
+          <div class="auth-field"><label for="new-password">Nova senha</label><input id="new-password" type="password" minlength="6" autocomplete="new-password"></div>
+          <div class="auth-actions"><button class="auth-btn" id="save-new-password" type="button">Salvar nova senha</button></div>
+        </div>
+        <section class="student-area" id="student-courses">
+          <h2>Meus cursos</h2>
+          <p class="small-note">Os cursos publicados aparecem abaixo. As aulas exigem matrícula ativa.</p>
+          <div id="courses-list" class="course-list"></div>
+          <div id="lessons-panel" hidden class="admin-block"><h3 id="lessons-heading">Aulas do curso</h3><div id="lessons-list" class="lesson-list"></div></div>
+        </section>
+
+        <section class="admin-area" id="admin-panel" hidden>
+          <h2>Painel administrativo</h2>
+          <p class="small-note">Somente contas com perfil admin podem executar estas operações.</p>
+          <div class="admin-block">
+            <h3>Cadastrar curso</h3>
+            <form id="course-form">
+              <div class="auth-grid">
+                <div class="auth-field"><label for="course-title">Título</label><input id="course-title" required maxlength="160"></div>
+                <div class="auth-field"><label for="course-cover">URL da imagem de capa (opcional)</label><input id="course-cover" type="url" placeholder="https://..."></div>
+                <div class="auth-field full"><label for="course-description">Descrição</label><textarea id="course-description"></textarea></div>
+                <div class="auth-field"><label><input id="course-published" type="checkbox" checked style="width:auto;min-height:0"> Publicar curso</label></div>
+              </div>
+              <div class="auth-actions"><button class="auth-btn" type="submit">Salvar curso</button></div>
+            </form>
+          </div>
+          <div class="admin-block">
+            <h3>Cadastrar aula</h3>
+            <form id="lesson-form">
+              <div class="auth-grid">
+                <div class="auth-field full"><label for="lesson-course">Curso</label><select id="lesson-course" required><option value="">Selecione um curso</option></select></div>
+                <div class="auth-field"><label for="lesson-title">Título da aula</label><input id="lesson-title" required maxlength="160"></div>
+                <div class="auth-field"><label for="lesson-position">Ordem</label><input id="lesson-position" type="number" min="1" value="1"></div>
+                <div class="auth-field full"><label for="lesson-video">URL do vídeo (opcional)</label><input id="lesson-video" type="url" placeholder="https://..."></div>
+                <div class="auth-field full"><label for="lesson-content">Conteúdo / texto da aula</label><textarea id="lesson-content"></textarea></div>
+              </div>
+              <div class="auth-actions"><button class="auth-btn" type="submit">Salvar aula</button></div>
+            </form>
+          </div>
+          <div class="admin-block">
+            <h3>Matricular aluno</h3>
+            <p class="small-note">Selecione um perfil pelo nome/ID e o curso. A matrícula será criada como ativa.</p>
+            <form id="enrollment-form">
+              <div class="auth-grid">
+                <div class="auth-field"><label for="enroll-student">Aluno</label><select id="enroll-student" required><option value="">Carregando alunos...</option></select></div>
+                <div class="auth-field"><label for="enroll-course">Curso</label><select id="enroll-course" required><option value="">Selecione um curso</option></select></div>
+              </div>
+              <div class="auth-actions"><button class="auth-btn" type="submit">Criar matrícula</button></div>
+            </form>
+          </div>
+        </section>
+      </div>
+      <div id="app-message" class="auth-message" role="status" aria-live="polite" hidden></div>
+        </section>
+      </div>
+    </div>
+
+    <section aria-labelledby="simulados-title">
+      <div class="section-head"><div><h2 id="simulados-title">Escolha seu simulado</h2><p>Selecione um módulo e comece a praticar.</p></div><span class="module-count">6 módulos disponíveis</span></div>
       <div class="simulados-grid">
-        <article class="simulado-card">
-          <div class="card-top">
-            <span class="module-tag">Módulo 01</span>
-            <span class="duration">10 questões · 15 min</span>
-          </div>
-          <h3>Geral</h3>
-          <p>Questões mistas sobre legislação de trânsito, normas de circulação, infrações e regras gerais do CTB.</p>
-          <a class="start-link" href="simulado-detran.html">
-            Iniciar simulado
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </article>
-
-        <article class="simulado-card">
-          <div class="card-top">
-            <span class="module-tag">Módulo 02</span>
-            <span class="duration">10 questões · 15 min</span>
-          </div>
-          <h3>Sinalização</h3>
-          <p>Teste seus conhecimentos sobre placas de regulamentação, advertência e indicação, marcas viárias e gestos.</p>
-          <a class="start-link" href="simulado-sinalizacao.html">
-            Iniciar simulado
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </article>
-
-        <article class="simulado-card">
-          <div class="card-top">
-            <span class="module-tag">Módulo 03</span>
-            <span class="duration">10 questões · 15 min</span>
-          </div>
-          <h3>Direção defensiva</h3>
-          <p>Pratique questões sobre prevenção de acidentes, condições adversas, aquaplanagem e segurança viária.</p>
-          <a class="start-link" href="simulado-direcao.html">
-            Iniciar simulado
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </article>
-
-        <article class="simulado-card">
-          <div class="card-top">
-            <span class="module-tag">Módulo 04</span>
-            <span class="duration">10 questões · 15 min</span>
-          </div>
-          <h3>Primeiros socorros</h3>
-          <p>Avalie seus conhecimentos sobre atendimento inicial, sinalização de emergência e segurança das vítimas.</p>
-          <a class="start-link" href="simulado-socorros.html">
-            Iniciar simulado
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </article>
-
-        <article class="simulado-card">
-          <div class="card-top">
-            <span class="module-tag">Módulo 05</span>
-            <span class="duration">10 questões · 15 min</span>
-          </div>
-          <h3>Mecânica básica</h3>
-          <p>Teste seus conhecimentos sobre funcionamento do motor, painel de instrumentos e manutenção preventiva.</p>
-          <a class="start-link" href="simulado-mecanica.html">
-            Iniciar simulado
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </article>
-
-        <article class="simulado-card">
-          <div class="card-top">
-            <span class="module-tag">Módulo 06</span>
-            <span class="duration">10 questões · 15 min</span>
-          </div>
-          <h3>Meio ambiente e cidadania</h3>
-          <p>Avalie seus conhecimentos sobre preservação ambiental, poluição veicular e convívio social no trânsito.</p>
-          <a class="start-link" href="simulado-meioambiente.html">
-            Iniciar simulado
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </article>
+        <article class="simulado-card"><div class="card-top"><span class="module-tag">Módulo 01</span><span class="duration">10 questões · 15 min</span></div><h3>Geral</h3><p>Questões mistas sobre legislação de trânsito, normas de circulação, infrações e regras gerais do CTB.</p><a class="start-link" href="simulado-detran.html">Iniciar simulado <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+        <article class="simulado-card"><div class="card-top"><span class="module-tag">Módulo 02</span><span class="duration">10 questões · 15 min</span></div><h3>Sinalização</h3><p>Teste seus conhecimentos sobre placas de regulamentação, advertência e indicação, marcas viárias e gestos.</p><a class="start-link" href="simulado-sinalizacao.html">Iniciar simulado <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+        <article class="simulado-card"><div class="card-top"><span class="module-tag">Módulo 03</span><span class="duration">10 questões · 15 min</span></div><h3>Direção defensiva</h3><p>Pratique questões sobre prevenção de acidentes, condições adversas, aquaplanagem e segurança viária.</p><a class="start-link" href="simulado-direcao.html">Iniciar simulado <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+        <article class="simulado-card"><div class="card-top"><span class="module-tag">Módulo 04</span><span class="duration">10 questões · 15 min</span></div><h3>Primeiros socorros</h3><p>Avalie seus conhecimentos sobre atendimento inicial, sinalização de emergência e segurança das vítimas.</p><a class="start-link" href="simulado-socorros.html">Iniciar simulado <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+        <article class="simulado-card"><div class="card-top"><span class="module-tag">Módulo 05</span><span class="duration">10 questões · 15 min</span></div><h3>Mecânica básica</h3><p>Teste seus conhecimentos sobre funcionamento do motor, painel de instrumentos e manutenção preventiva.</p><a class="start-link" href="simulado-mecanica.html">Iniciar simulado <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+        <article class="simulado-card"><div class="card-top"><span class="module-tag">Módulo 06</span><span class="duration">10 questões · 15 min</span></div><h3>Meio ambiente e cidadania</h3><p>Avalie seus conhecimentos sobre preservação ambiental, poluição veicular e convívio social no trânsito.</p><a class="start-link" href="simulado-meioambiente.html">Iniciar simulado <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div><span class="footer-brand">Simu.MS</span> © 2026 · Ferramenta educativa de apoio à preparação para a CNH em Mato Grosso do Sul.</div>
-      <div class="disclaimer">
-        <strong>Informação importante</strong>
-        <span>Este site não possui vínculo oficial com o Detran-MS.</span>
-      </div>
-    </div>
-  </footer>
+  <footer><div class="footer-inner"><div><span class="footer-brand">Simu.MS</span> © 2026 · Ferramenta educativa de apoio à preparação para a CNH em Mato Grosso do Sul.</div><div class="disclaimer"><strong>Informação importante</strong><span>Este site não possui vínculo oficial com o Detran-MS.</span></div></div></footer>
+
+  <script>
+  (() => {
+    'use strict';
+    const SUPABASE_URL = 'https://ylirwapvmvjmrceizlnk.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_CbkVeeESCi8f9u3YCcr2DA_DpOSm9ec';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const $ = (id) => document.getElementById(id);
+    let currentUser = null;
+    let currentRole = 'student';
+
+    const accessModal = $('access-modal');
+    const openAccessButton = $('open-student-area');
+    const closeAccessButton = $('close-student-area');
+    function openAccessModal() {
+      accessModal.hidden = false;
+      document.body.classList.add('modal-open');
+      closeAccessButton.focus();
+    }
+    function closeAccessModal() {
+      accessModal.hidden = true;
+      document.body.classList.remove('modal-open');
+      openAccessButton.focus();
+    }
+    openAccessButton.addEventListener('click', openAccessModal);
+    closeAccessButton.addEventListener('click', closeAccessModal);
+    accessModal.addEventListener('click', (event) => {
+      if (event.target === accessModal) closeAccessModal();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !accessModal.hidden) closeAccessModal();
+    });
+
+    function showMessage(text, type = '') {
+      const el = $('app-message');
+      el.textContent = text;
+      el.className = 'auth-message' + (type ? ' ' + type : '');
+      el.hidden = !text;
+    }
+    function errorMessage(error) { return error?.message || 'Ocorreu um erro. Tente novamente.'; }
+    function setBusy(form, busy) {
+      form.querySelectorAll('button[type="submit"]').forEach((button) => { button.disabled = busy; });
+    }
+    async function getProfile(user) {
+      const { data, error } = await supabaseClient.from('profiles')
+        .select('id,full_name,role').eq('id', user.id).maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error('O perfil do usuário não foi encontrado. Confira o gatilho handle_new_user no Supabase.');
+      return data;
+    }
+
+    async function renderSession(user) {
+      currentUser = user || null;
+      $('auth-forms').hidden = !!user;
+      $('logged-area').hidden = !user;
+      $('admin-panel').hidden = true;
+      if (!user) {
+        $('courses-list').replaceChildren();
+        $('lessons-panel').hidden = true;
+        return;
+      }
+      try {
+        const profile = await getProfile(user);
+        currentRole = profile.role || 'student';
+        $('welcome-user').textContent = 'Olá, ' + (profile.full_name || user.email || 'aluno') + '!';
+        $('user-role').textContent = currentRole === 'admin' ? 'Administrador' : 'Aluno';
+        $('admin-panel').hidden = currentRole !== 'admin';
+        await loadCourses();
+        if (currentRole === 'admin') await loadAdminOptions();
+      } catch (error) {
+        showMessage(errorMessage(error), 'error');
+      }
+    }
+
+    async function loadCourses() {
+      const { data: courses, error } = await supabaseClient.from('courses')
+        .select('*').eq('published', true).order('created_at', { ascending: false });
+      if (error) throw error;
+      const { data: enrollments, error: enrollError } = await supabaseClient.from('enrollments')
+        .select('course_id,status').eq('user_id', currentUser.id);
+      if (enrollError) throw enrollError;
+      const activeIds = new Set((enrollments || [])
+        .filter((item) => String(item.status).toLowerCase() === 'active')
+        .map((item) => item.course_id));
+      const list = $('courses-list');
+      list.replaceChildren();
+      if (!courses?.length) { list.textContent = 'Ainda não há cursos publicados.'; return; }
+      courses.forEach((course) => {
+        const card = document.createElement('article');
+        card.className = 'course-item';
+        const title = document.createElement('h3'); title.textContent = course.title || 'Curso';
+        const description = document.createElement('p'); description.textContent = course.description || 'Acesse para ver as aulas.';
+        const hasAccess = currentRole === 'admin' || activeIds.has(course.id);
+        const status = document.createElement('p');
+        status.textContent = currentRole === 'admin' ? 'Acesso administrativo' : (hasAccess ? 'Matrícula ativa' : 'Aguardando matrícula');
+        const button = document.createElement('button');
+        button.type = 'button'; button.className = 'auth-btn' + (hasAccess ? '' : ' secondary');
+        button.textContent = hasAccess ? 'Ver aulas' : 'Acesso não liberado';
+        button.disabled = !hasAccess;
+        button.addEventListener('click', () => loadLessons(course));
+        card.append(title, description, status, button);
+        list.append(card);
+      });
+    }
+
+    async function loadLessons(course) {
+      $('lessons-panel').hidden = false;
+      $('lessons-heading').textContent = 'Aulas: ' + (course.title || 'Curso');
+      const list = $('lessons-list'); list.textContent = 'Carregando aulas...';
+      try {
+        const { data, error } = await supabaseClient.from('lessons').select('*')
+          .eq('course_id', course.id).order('position', { ascending: true });
+        if (error) throw error;
+        list.replaceChildren();
+        if (!data?.length) { list.textContent = 'Este curso ainda não possui aulas cadastradas.'; return; }
+        data.forEach((lesson) => {
+          const item = document.createElement('article'); item.className = 'lesson-item';
+          const heading = document.createElement('h3');
+          heading.textContent = (lesson.position ? lesson.position + '. ' : '') + lesson.title;
+          item.append(heading);
+          if (lesson.content) { const content = document.createElement('p'); content.textContent = lesson.content; item.append(content); }
+          if (lesson.video_url) {
+            const link = document.createElement('a');
+            link.href = lesson.video_url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+            link.textContent = 'Assistir à aula'; link.className = 'start-link'; item.append(link);
+          }
+          list.append(item);
+        });
+        $('lessons-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (error) { list.textContent = errorMessage(error); }
+    }
+
+    async function loadAdminOptions() {
+      const [courseResult, profileResult] = await Promise.all([
+        supabaseClient.from('courses').select('id,title').order('title'),
+        supabaseClient.from('profiles').select('id,full_name,role').order('full_name')
+      ]);
+      if (courseResult.error) throw courseResult.error;
+      if (profileResult.error) throw profileResult.error;
+      [$('lesson-course'), $('enroll-course')].forEach((select) => {
+        select.replaceChildren(new Option('Selecione um curso', ''));
+        (courseResult.data || []).forEach((course) => select.add(new Option(course.title, course.id)));
+      });
+      const students = $('enroll-student');
+      students.replaceChildren(new Option('Selecione um aluno', ''));
+      (profileResult.data || []).filter((profile) => profile.role !== 'admin').forEach((profile) => {
+        students.add(new Option((profile.full_name || 'Aluno') + ' — ' + profile.id, profile.id));
+      });
+    }
+
+    $('signup-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget; setBusy(form, true); showMessage('');
+      try {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email: $('signup-email').value.trim(),
+          password: $('signup-password').value,
+          options: { data: { full_name: $('signup-name').value.trim() } }
+        });
+        if (error) throw error;
+        form.reset();
+        if (data.session) {
+          await renderSession(data.user);
+          showMessage('Cadastro realizado com sucesso!', 'success');
+        } else {
+          showMessage('Cadastro recebido. Confirme seu e-mail para ativar a conta.', 'success');
+        }
+      } catch (error) { showMessage(errorMessage(error), 'error'); }
+      finally { setBusy(form, false); }
+    });
+
+    $('login-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget; setBusy(form, true); showMessage('');
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: $('login-email').value.trim(), password: $('login-password').value
+        });
+        if (error) throw error;
+        await renderSession(data.user);
+        showMessage('Login realizado com sucesso.', 'success');
+      } catch (error) { showMessage(errorMessage(error), 'error'); }
+      finally { setBusy(form, false); }
+    });
+
+    $('forgot-password').addEventListener('click', async () => {
+      const email = $('login-email').value.trim();
+      if (!email) { showMessage('Digite seu e-mail no campo de login antes de solicitar a recuperação.', 'error'); $('login-email').focus(); return; }
+      try {
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + window.location.pathname + '?reset=1'
+        });
+        if (error) throw error;
+        showMessage('Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.', 'success');
+      } catch (error) { showMessage(errorMessage(error), 'error'); }
+    });
+
+    $('save-new-password').addEventListener('click', async () => {
+      const password = $('new-password').value;
+      if (password.length < 6) { showMessage('A nova senha deve ter pelo menos 6 caracteres.', 'error'); return; }
+      const { error } = await supabaseClient.auth.updateUser({ password });
+      if (error) showMessage(errorMessage(error), 'error');
+      else { $('new-password').value = ''; $('password-update').hidden = true; showMessage('Senha alterada com sucesso.', 'success'); }
+    });
+
+    $('logout-btn').addEventListener('click', async () => {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) { showMessage(errorMessage(error), 'error'); return; }
+      currentUser = null; currentRole = 'student'; await renderSession(null);
+      showMessage('Você saiu da sua conta.', 'success');
+    });
+
+    $('course-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget; setBusy(form, true);
+      try {
+        const { error } = await supabaseClient.from('courses').insert({
+          title: $('course-title').value.trim(),
+          description: $('course-description').value.trim(),
+          cover_url: $('course-cover').value.trim() || null,
+          published: $('course-published').checked
+        });
+        if (error) throw error;
+        form.reset(); $('course-published').checked = true;
+        await loadCourses(); await loadAdminOptions();
+        showMessage('Curso cadastrado com sucesso.', 'success');
+      } catch (error) { showMessage(errorMessage(error), 'error'); }
+      finally { setBusy(form, false); }
+    });
+
+    $('lesson-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget; setBusy(form, true);
+      try {
+        const { error } = await supabaseClient.from('lessons').insert({
+          course_id: $('lesson-course').value,
+          title: $('lesson-title').value.trim(),
+          position: Number($('lesson-position').value) || 1,
+          video_url: $('lesson-video').value.trim() || null,
+          content: $('lesson-content').value.trim()
+        });
+        if (error) throw error;
+        form.reset(); $('lesson-position').value = '1';
+        showMessage('Aula cadastrada com sucesso.', 'success');
+      } catch (error) { showMessage(errorMessage(error), 'error'); }
+      finally { setBusy(form, false); }
+    });
+
+    $('enrollment-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget; setBusy(form, true);
+      try {
+        const { error } = await supabaseClient.from('enrollments').insert({
+          user_id: $('enroll-student').value,
+          course_id: $('enroll-course').value,
+          status: 'active'
+        });
+        if (error) throw error;
+        showMessage('Matrícula criada e acesso liberado.', 'success');
+      } catch (error) { showMessage(errorMessage(error), 'error'); }
+      finally { setBusy(form, false); }
+    });
+
+    async function init() {
+      if (!window.supabase?.createClient) { showMessage('Não foi possível carregar a biblioteca do Supabase. Verifique sua conexão.', 'error'); return; }
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      await renderSession(session?.user || null);
+      if (new URLSearchParams(window.location.search).has('reset')) {
+        $('password-update').hidden = false;
+        showMessage('Defina sua nova senha no campo acima.', 'success');
+      }
+      supabaseClient.auth.onAuthStateChange((_event, sessionNow) => {
+        // Evita operações de banco dentro do callback síncrono do Auth.
+        Promise.resolve().then(() => renderSession(sessionNow?.user || null));
+      });
+    }
+    init();
+  })();
+  </script>
 </body>
 </html>
