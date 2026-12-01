@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<meta name="description" content="Envie sua opinião para o Simu.MS.">
+<title>Feedback — Simu.MS</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--green:#23845b;--page:#f4f7fa;--ink:#182b3b;--muted:#647587;--line:#e1e9f0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(circle at 15% 5%,#e6f1fa 0,transparent 32%),var(--page);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center}
+main{width:min(520px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,38px);box-shadow:0 18px 48px rgba(16,43,70,.10)}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--navy);font-weight:900;font-size:1.25rem;text-decoration:none}.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--navy));color:white;font-weight:900}
+.eyebrow{margin:27px 0 5px;color:var(--green);font-size:.76rem;font-weight:850;text-transform:uppercase;letter-spacing:.09em}h1{margin:0;color:var(--navy);font-size:clamp(1.7rem,5vw,2.1rem);line-height:1.15;letter-spacing:-.04em}.intro{margin:10px 0 23px;color:var(--muted)}
+.field{margin:15px 0}label{display:block;margin:0 0 6px;color:#263d50;font-size:.88rem;font-weight:750}input,textarea{width:100%;padding:12px 14px;border:1px solid #d3dee7;border-radius:11px;background:#fff;color:var(--ink);font:inherit;outline:none}input{min-height:49px}textarea{min-height:150px;resize:vertical}input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,105,170,.12)}
+button{width:100%;min-height:50px;margin-top:8px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff;font:inherit;font-weight:850;cursor:pointer}
+.links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px}.links a{color:var(--blue);font-weight:750;text-decoration:none;font-size:.9rem}
+.notice{margin-top:16px;padding:12px 14px;border-radius:10px;background:#eef5fa;color:#38566d;font-size:.86rem}.small{margin:17px 0 0;color:var(--muted);font-size:.82rem}
+@media(max-width:420px){body{padding:14px}main{padding:23px 19px;border-radius:18px}}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="index.html"><span class="brand-mark">S</span><span>Simu.MS</span></a>
+<p class="eyebrow">Sua opinião é importante</p>
+<h1>Envie seu feedback</h1>
+<p class="intro">Conte para nós o que você achou do Simu.MS, relate um problema ou sugira uma melhoria.</p>
+<form id="feedback-form">
+  <div class="field"><label for="name">Seu nome (opcional)</label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Como podemos chamar você?"></div>
+  <div class="field"><label for="email">Seu e-mail (opcional)</label><input id="email" name="email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com"></div>
+  <div class="field"><label for="message">Mensagem</label><textarea id="message" name="message" required maxlength="5000" placeholder="Escreva sua opinião, dúvida ou sugestão..."></textarea></div>
+  <button type="submit">Enviar feedback por e-mail</button>
+</form>
+<p class="notice">Ao clicar em enviar, o aplicativo de e-mail do seu dispositivo será aberto com a mensagem preenchida para <strong>thiagomile@gmail.com</strong>. Você precisará tocar em “Enviar” no aplicativo.</p>
+<div class="links"><a href="index.html">← Voltar ao início</a></div>
+<p class="small">Simu.MS — Estamos sempre buscando melhorar.</p>
+</main>
+<script>
+document.getElementById('feedback-form').addEventListener('submit', function(event) {
+  event.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+  if (!message) return;
+  const subject = 'Feedback do Simu.MS';
+  const body = [
+    'Feedback enviado pelo site Simu.MS',
+    '',
+    'Nome: ' + (name || 'Não informado'),
+    'E-mail para contato: ' + (email || 'Não informado'),
+    '',
+    'Mensagem:',
+    message
+  ].join('\n');
+  window.location.href = 'mailto:thiagomile@gmail.com?subject=' +
+    encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
