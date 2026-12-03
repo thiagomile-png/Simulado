@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<meta name="description" content="Área exclusiva do aluno Simu.MS.">
+<title>Área do Aluno | Simu.MS</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--green:#23845b;--page:#f4f7fa;--ink:#203247;--muted:#68798b;--line:#e2e9f0;--white:#fff;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,Arial,sans-serif;background:var(--page);color:var(--ink);min-height:100vh}button{font:inherit;cursor:pointer}
+header{background:var(--navy);color:white;padding:17px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 4px 18px #102b4626}.logo{font-size:27px;font-weight:850;letter-spacing:-1px}.logo span{color:#35d39a}.header-right{display:flex;align-items:center;gap:12px}.role{font-size:12px;color:#d4e3ee}.logout{border:0;border-radius:10px;padding:10px 17px;background:#35d39a;color:var(--navy);font-weight:800}
+main{width:min(1120px,90%);margin:34px auto 60px}.welcome{background:linear-gradient(120deg,#102b46,#1769aa);color:white;padding:30px;border-radius:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 12px 30px #102b4620}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#b8d7ee;font-weight:700}.welcome h1{font-size:clamp(25px,4vw,36px);margin:8px 0}.welcome p{color:#e0edf6;line-height:1.6;max-width:600px}.welcome-icon{font-size:58px;opacity:.95}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0 34px}.stat,.course,.lessons{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 5px 18px #102b4608}.stat-label{font-size:13px;color:var(--muted)}.stat strong{display:block;font-size:27px;color:var(--navy);margin-top:7px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 15px}.section-head h2{font-size:23px;color:var(--navy)}.section-head p{font-size:13px;color:var(--muted);margin-top:5px}.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.course{padding:0;overflow:hidden}.course-cover{height:9px;background:linear-gradient(90deg,var(--blue),#35d39a)}.course-body{padding:20px}.course h3{font-size:19px;color:var(--navy);margin-bottom:8px}.course p{color:var(--muted);font-size:14px;line-height:1.55}.course-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0}.status{font-size:12px;font-weight:750;color:var(--green);background:#e8f6ef;padding:7px 10px;border-radius:30px}.progress-line{height:7px;background:#edf1f5;border-radius:10px;overflow:hidden;margin:10px 0 15px}.progress-line span{display:block;height:100%;background:var(--green);width:0}.primary{border:0;background:var(--blue);color:white;padding:11px 16px;border-radius:10px;font-weight:750}.primary:disabled{opacity:.5;cursor:not-allowed}.lessons{margin-top:25px;display:none}.lessons.show{display:block}.lessons-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.lessons h2{color:var(--navy);font-size:21px}.close-lessons{border:1px solid var(--line);background:white;padding:8px 12px;border-radius:9px;color:var(--muted)}.lesson{border:1px solid var(--line);border-radius:13px;padding:16px;margin-top:11px;display:flex;justify-content:space-between;align-items:center;gap:15px}.lesson h3{font-size:15px;color:var(--navy);margin-bottom:5px}.lesson p{font-size:13px;color:var(--muted);line-height:1.5}.lesson-actions{display:flex;align-items:center;gap:9px;flex-shrink:0}.lesson-actions a{color:var(--blue);font-size:13px;font-weight:750;text-decoration:none}.done{border:1px solid #cfe8db;background:#eff9f3;color:var(--green);border-radius:9px;padding:8px 10px;font-size:12px;font-weight:750}.done.checked{background:var(--green);color:white}.notice{padding:16px;border-radius:12px;background:#eef5fb;color:#36536d;font-size:14px;line-height:1.5}.error{background:#fff0f0;color:#a52b2b}.loading{text-align:center;padding:35px;color:var(--muted)}footer{text-align:center;color:#8a98a7;font-size:12px;padding:25px}
+@media(max-width:700px){header{padding:14px 5%}.logo{font-size:24px}.role{display:none}main{width:92%;margin-top:20px}.welcome{padding:23px}.welcome-icon{font-size:40px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:22px}.stat-label{font-size:11px}.course-grid{grid-template-columns:1fr}.section-head h2{font-size:20px}.lesson{align-items:flex-start;flex-direction:column}.lesson-actions{width:100%;justify-content:space-between}}
+[hidden]{display:none!important}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header><div class="logo">Simu<span>.MS</span></div><div class="header-right"><span class="role">AMBIENTE DO ESTUDANTE</span><button class="logout" id="logout-btn">Sair da conta</button></div></header>
+<main>
+<section class="welcome"><div><div class="eyebrow">Área exclusiva do aluno</div><h1 id="welcome-title">Olá, estudante!</h1><p>Continue sua preparação para a prova teórica da CNH. Seus cursos e aulas estão reunidos em um só lugar.</p></div><div class="welcome-icon" aria-hidden="true">🚗</div></section>
+<section class="stats" aria-label="Resumo dos estudos"><div class="stat"><span class="stat-label">Cursos disponíveis</span><strong id="stat-courses">—</strong></div><div class="stat"><span class="stat-label">Aulas cadastradas</span><strong id="stat-lessons">—</strong></div><div class="stat"><span class="stat-label">Aulas concluídas</span><strong id="stat-done">0</strong></div></section>
+<div class="section-head"><div><h2>Meus cursos</h2><p>Selecione um curso para acessar o conteúdo.</p></div></div>
+<div id="message" class="notice" role="status">Verificando seu acesso...</div>
+<section id="courses-list" class="course-grid" aria-live="polite"></section>
+<section id="lessons-panel" class="lessons" aria-live="polite"><div class="lessons-top"><h2 id="lessons-heading">Aulas do curso</h2><button class="close-lessons" id="close-lessons">Fechar</button></div><div id="lessons-list"></div></section>
+</main>
+<footer>Simu.MS · Sua preparação começa aqui.</footer>
+<script>
+(() => {
+ 'use strict';
+ const SUPABASE_URL='https://ylirwapvmvjmrceizlnk.supabase.co';
+ const SUPABASE_ANON_KEY='sb_publishable_CbkVeeESCi8f9u3YCcr2DA_DpOSm9ec';
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const $=id=>document.getElementById(id);
+ let currentUser=null; let completed=new Set(); let totalLessons=0;
+ const progressKey=()=>`simums-progress-${currentUser?.id||'guest'}`;
+ function loadSavedProgress(){try{completed=new Set(JSON.parse(localStorage.getItem(progressKey())||'[]'));}catch{completed=new Set();}}
+ function saveProgress(){localStorage.setItem(progressKey(),JSON.stringify([...completed]));$('stat-done').textContent=completed.size;}
+ function showMessage(message,isError=false){$('message').textContent=message;$('message').className='notice'+(isError?' error':'');}
+ function safeText(value,fallback=''){return value==null||value===''?fallback:String(value);}
+ async function loadDashboard(){
+  const {data:profile,error:profileError}=await client.from('profiles').select('full_name,role').eq('id',currentUser.id).maybeSingle();
+  if(profileError) throw profileError;
+  if(!profile){location.replace('index.html');return;}
+  if(String(profile.role||'').toLowerCase()==='admin'){location.replace('index.html');return;}
+  $('welcome-title').textContent='Olá, '+safeText(profile.full_name,currentUser.email||'estudante')+'!';
+  const [{data:courses,error:courseError},{data:enrollments,error:enrollError}]=await Promise.all([
+   client.from('courses').select('id,title,description,cover_url,published').eq('published',true).order('created_at',{ascending:false}),
+   client.from('enrollments').select('course_id,status').eq('user_id',currentUser.id)
+  ]);
+  if(courseError) throw courseError;if(enrollError) throw enrollError;
+  const activeIds=new Set((enrollments||[]).filter(e=>String(e.status||'').toLowerCase()==='active').map(e=>e.course_id));
+  const available=(courses||[]).filter(c=>activeIds.has(c.id));
+  $('stat-courses').textContent=available.length;
+  $('courses-list').replaceChildren(); totalLessons=0;
+  if(!available.length){showMessage('Você ainda não possui cursos com matrícula ativa. Assim que sua matrícula for liberada, o curso aparecerá aqui.');$('stat-lessons').textContent='0';return;}
+  showMessage('Sua área de estudos está pronta. Bons estudos!');
+  for(const course of available){
+   const {count,error}=await client.from('lessons').select('id',{count:'exact',head:true}).eq('course_id',course.id);
+   if(error) throw error; const amount=count||0; totalLessons+=amount;
+   const card=document.createElement('article');card.className='course';
+   const cover=document.createElement('div');cover.className='course-cover';
+   const body=document.createElement('div');body.className='course-body';
+   const title=document.createElement('h3');title.textContent=safeText(course.title,'Curso');
+   const desc=document.createElement('p');desc.textContent=safeText(course.description,'Acesse para consultar as aulas deste curso.');
+   const meta=document.createElement('div');meta.className='course-meta';
+   const status=document.createElement('span');status.className='status';status.textContent='Matrícula ativa';
+   const quantity=document.createElement('span');quantity.className='stat-label';quantity.textContent=`${amount} ${amount===1?'aula':'aulas'}`;
+   meta.append(status,quantity);
+   const bar=document.createElement('div');bar.className='progress-line';const fill=document.createElement('span');fill.id=`progress-${course.id}`;bar.append(fill);
+   const progressText=document.createElement('p');progressText.id=`progress-text-${course.id}`;progressText.style.marginBottom='14px';
+   const button=document.createElement('button');button.className='primary';button.textContent='Acessar aulas';button.addEventListener('click',()=>loadLessons(course));
+   body.append(title,desc,meta,bar,progressText,button);card.append(cover,body);$('courses-list').append(card);
+  }
+  $('stat-lessons').textContent=totalLessons;updateCourseProgress(available);
+ }
+ function updateCourseProgress(courses){for(const course of courses){const ids=window.courseLessonIds?.[course.id]||[];const done=ids.filter(id=>completed.has(id)).length;const percent=ids.length?Math.round(done/ids.length*100):0;const fill=$(`progress-${course.id}`);const label=$(`progress-text-${course.id}`);if(fill)fill.style.width=percent+'%';if(label)label.textContent=`${percent}% concluído`;}saveProgress();}
+ async function loadLessons(course){
+  const panel=$('lessons-panel'),list=$('lessons-list');panel.classList.add('show');$('lessons-heading').textContent='Aulas: '+safeText(course.title,'Curso');list.textContent='Carregando aulas...';panel.scrollIntoView({behavior:'smooth',block:'start'});
+  const {data:lessons,error}=await client.from('lessons').select('id,title,content,video_url,position').eq('course_id',course.id).order('position',{ascending:true});
+  if(error){list.textContent='Não foi possível carregar as aulas: '+error.message;return;}
+  if(!lessons?.length){list.textContent='Este curso ainda não possui aulas cadastradas.';return;}
+  window.courseLessonIds=window.courseLessonIds||{};window.courseLessonIds[course.id]=lessons.map(l=>l.id);
+  list.replaceChildren();
+  lessons.forEach((lesson,index)=>{
+   const item=document.createElement('article');item.className='lesson';const info=document.createElement('div');
+   const heading=document.createElement('h3');heading.textContent=`${lesson.position||index+1}. ${safeText(lesson.title,'Aula')}`;
+   const desc=document.createElement('p');desc.textContent=safeText(lesson.content,'Conteúdo disponível nesta aula.');info.append(heading,desc);
+   const actions=document.createElement('div');actions.className='lesson-actions';
+   if(lesson.video_url){const link=document.createElement('a');link.href=lesson.video_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Assistir aula ↗';actions.append(link);}
+   const done=document.createElement('button');done.className='done'+(completed.has(lesson.id)?' checked':'');done.textContent=completed.has(lesson.id)?'Concluída ✓':'Marcar concluída';done.addEventListener('click',()=>{if(completed.has(lesson.id))completed.delete(lesson.id);else completed.add(lesson.id);saveProgress();done.classList.toggle('checked',completed.has(lesson.id));done.textContent=completed.has(lesson.id)?'Concluída ✓':'Marcar concluída';updateSingleProgress(course,lessons);});actions.append(done);item.append(info,actions);list.append(item);
+  });
+  updateSingleProgress(course,lessons);
+ }
+ function updateSingleProgress(course,lessons){const ids=lessons.map(l=>l.id);const done=ids.filter(id=>completed.has(id)).length;const percent=ids.length?Math.round(done/ids.length*100):0;const fill=$(`progress-${course.id}`);const label=$(`progress-text-${course.id}`);if(fill)fill.style.width=percent+'%';if(label)label.textContent=`${percent}% concluído`;saveProgress();}
+ $('close-lessons').addEventListener('click',()=>{$('lessons-panel').classList.remove('show');});
+ $('logout-btn').addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error){showMessage('Não foi possível sair: '+error.message,true);return;}location.replace('index.html');});
+ async function init(){try{const {data,error}=await client.auth.getSession();if(error)throw error;if(!data.session){location.replace('index.html');return;}currentUser=data.session.user;loadSavedProgress();await loadDashboard();}catch(error){console.error(error);showMessage('Ocorreu um erro ao carregar sua área: '+(error.message||'tente novamente.'),true);}}
+ init();
+})();
+</script>
+</body>
+</html>
