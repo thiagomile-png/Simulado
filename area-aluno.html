@@ -4,67 +4,153 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b46">
-<meta name="description" content="Área do aluno Simu.MS — acesse os seis simulados para a prova teórica da CNH.">
+<meta name="description" content="Área do aluno Simu.MS — seis simulados para a prova teórica da CNH.">
 <title>Área do Aluno | Simu.MS</title>
-<style>
-:root{--navy:#102b46;--blue:#1769aa;--green:#23845b;--page:#f0f5fb;--ink:#203247;--muted:#68798b;--line:#e2e9f0;--white:#fff;--radius:19px}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--page);color:var(--ink);min-height:100vh}button,a{font:inherit}
-header{background:var(--navy);color:#fff;padding:17px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 4px 18px #102b4626}.logo{font-size:28px;font-weight:900;letter-spacing:-1px}.logo span{color:#35d39a}.header-right{display:flex;align-items:center;gap:14px}.role{font-size:12px;color:#d4e3ee;letter-spacing:.08em;font-weight:700}.logout{border:0;border-radius:10px;padding:10px 17px;background:#35d39a;color:var(--navy);font-weight:800;cursor:pointer}.logout:hover{filter:brightness(.95)}
-main{width:min(1120px,92%);margin:34px auto 60px}.welcome{background:linear-gradient(120deg,#102b46,#1769aa);color:#fff;padding:clamp(23px,4vw,34px);border-radius:23px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 12px 30px #102b4620}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#b8d7ee;font-weight:800}.welcome h1{font-size:clamp(25px,4vw,36px);margin:8px 0}.welcome p{color:#e0edf6;line-height:1.6;max-width:650px}.welcome-icon{font-size:56px;opacity:.95}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:32px 0 17px}.section-head h2{font-size:clamp(21px,3vw,27px);color:var(--navy);margin:0}.section-head p{font-size:14px;color:var(--muted);margin:5px 0 0}.count{font-size:13px;font-weight:800;color:var(--green);background:#e5f5ed;border:1px solid #cce9d9;border-radius:30px;padding:8px 12px;white-space:nowrap}
-.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.course{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 5px 18px #102b4609;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}.course:hover{transform:translateY(-3px);box-shadow:0 13px 28px #102b4617}.course-band{height:8px;background:linear-gradient(90deg,var(--blue),#35d39a)}.course-body{padding:21px;display:flex;flex-direction:column;flex:1}.course-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.module{font-size:12px;color:var(--blue);font-weight:900;letter-spacing:.08em;text-transform:uppercase}.available{font-size:11px;font-weight:800;color:var(--green);background:#e8f6ef;padding:6px 9px;border-radius:30px}.course h3{font-size:20px;color:var(--navy);margin:0 0 8px}.course p{font-size:14px;line-height:1.55;color:var(--muted);margin:0 0 20px;flex:1}.meta{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:14px}.open-course{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;text-align:left;background:var(--blue);color:#fff;border-radius:11px;padding:13px 15px;font-size:14px;font-weight:800;transition:background .18s}.open-course:hover{background:var(--navy)}.arrow{font-size:20px;line-height:1}
-.notice{margin-top:20px;padding:14px 16px;border-radius:12px;background:#eaf3fb;color:#36536d;font-size:13px;line-height:1.5}.error{background:#fff0f0;color:#a52b2b}footer{text-align:center;color:#8291a0;font-size:12px;padding:25px}
-@media(max-width:600px){header{padding:14px 4%}.logo{font-size:24px}.role{display:none}main{margin-top:20px}.welcome{padding:22px}.welcome-icon{font-size:39px}.course-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.count{align-self:flex-start}.course-body{padding:18px}}
-[hidden]{display:none!important}
-</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--green:#23845b;--page:#f3f6fa;--ink:#203247;--muted:#68798b;--line:#e1e8ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{background:var(--navy);color:#fff;padding:16px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;box-shadow:0 5px 20px #102b4620}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px}.logo span{color:#35d39a}
+.header-right{display:flex;align-items:center;gap:15px}.role{font-size:11px;letter-spacing:.1em;color:#d5e4ef;font-weight:800}
+.logout{border:0;border-radius:10px;padding:10px 16px;background:#35d39a;color:var(--navy);font-weight:850;cursor:pointer}
+main{width:min(1120px,92%);margin:30px auto 55px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#102b46,#1769aa);color:#fff;border-radius:24px;padding:clamp(25px,5vw,42px);box-shadow:0 15px 35px #102b4620}
+.hero:after{content:"";position:absolute;width:240px;height:240px;border:35px solid #ffffff12;border-radius:50%;right:-55px;top:-100px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:#bfe5dc;font-weight:850}
+.hero h1{font-size:clamp(27px,5vw,39px);line-height:1.12;margin:10px 0}
+.hero p{max-width:650px;color:#e0edf6;line-height:1.65;margin:0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 18px}
+.section-head h2{margin:0;color:var(--navy);font-size:clamp(21px,3vw,27px)}
+.section-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.total{white-space:nowrap;border:1px solid #cce8d9;background:#e9f6ef;color:#176b46;border-radius:30px;padding:8px 13px;font-size:12px;font-weight:850}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.card{--accent:#1769aa;--tint:#eaf2fb;position:relative;display:flex;gap:16px;align-items:flex-start;min-height:178px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:19px;text-decoration:none;color:inherit;box-shadow:0 6px 20px #102b4609;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 28px #102b4617}
+.card-icon{width:58px;height:58px;flex:0 0 58px;border-radius:17px;display:grid;place-items:center;background:var(--tint);color:var(--accent);font-size:28px}
+.card-content{min-width:0;display:flex;flex-direction:column;flex:1}
+.module{color:var(--accent);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:900}
+.card h3{margin:6px 0 7px;color:var(--navy);font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55;flex:1}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:17px}
+.details{font-size:11px;color:#718195;font-weight:750}
+.start{font-size:12px;color:var(--accent);font-weight:900}
+.card:nth-child(1){--accent:#1769aa;--tint:#eaf2fb}
+.card:nth-child(2){--accent:#a65b13;--tint:#fff2e3}
+.card:nth-child(3){--accent:#23845b;--tint:#e8f5ed}
+.card:nth-child(4){--accent:#bd4545;--tint:#fcebea}
+.card:nth-child(5){--accent:#6851a5;--tint:#f0edfc}
+.card:nth-child(6){--accent:#267b78;--tint:#e8f4f3}
+.notice{display:none;margin-top:20px;padding:14px 16px;border-radius:12px;background:#fff0ef;color:#9c2d25;font-size:13px;line-height:1.5}
+footer{text-align:center;padding:25px;color:#8291a0;font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:650px){header{padding:14px 4%}.logo{font-size:24px}.role{display:none}main{margin-top:20px}.grid{grid-template-columns:1fr}.card{min-height:160px;padding:18px}.hero{border-radius:19px}.section-head{align-items:flex-start;flex-direction:column}.total{align-self:flex-start}}
+</style>
 </head>
 <body>
-<header><div class="logo">Simu<span>.MS</span></div><div class="header-right"><span class="role">ÁREA DO ALUNO</span><button class="logout" id="logout-btn" type="button">Sair da conta</button></div></header>
+<header>
+  <div class="logo">Simu<span>.MS</span></div>
+  <div class="header-right">
+    <span class="role">AMBIENTE DO ESTUDANTE</span>
+    <button class="logout" id="logout-btn" type="button">Sair da conta</button>
+  </div>
+</header>
 <main>
-<section class="welcome"><div><div class="eyebrow">Sua preparação continua aqui</div><h1 id="welcome-title">Olá, estudante!</h1><p>Escolha um dos seis módulos e pratique para a prova teórica da CNH. Todos os simulados estão disponíveis para você.</p></div><div class="welcome-icon" aria-hidden="true">🚗</div></section>
-<div class="section-head"><div><h2>Meus cursos</h2><p>Selecione um card para abrir o simulado correspondente.</p></div><span class="count">6 módulos disponíveis</span></div>
-<section class="course-grid" aria-label="Cursos disponíveis">
-<article class="course"><div class="course-band"></div><div class="course-body"><div class="course-top"><span class="module">Módulo 01</span><span class="available">Disponível</span></div><h3>Geral</h3><p>Questões mistas sobre legislação de trânsito, normas de circulação, infrações e regras gerais do CTB.</p><div class="meta">10 questões · 15 minutos</div><a class="open-course" href="simulado-detran.html">Iniciar simulado <span class="arrow">→</span></a></div></article>
-<article class="course"><div class="course-band"></div><div class="course-body"><div class="course-top"><span class="module">Módulo 02</span><span class="available">Disponível</span></div><h3>Sinalização</h3><p>Teste seus conhecimentos sobre placas de regulamentação, advertência e indicação, marcas viárias e gestos.</p><div class="meta">10 questões · 15 minutos</div><a class="open-course" href="simulado-sinalizacao.html">Iniciar simulado <span class="arrow">→</span></a></div></article>
-<article class="course"><div class="course-band"></div><div class="course-body"><div class="course-top"><span class="module">Módulo 03</span><span class="available">Disponível</span></div><h3>Direção defensiva</h3><p>Pratique questões sobre prevenção de acidentes, condições adversas, aquaplanagem e segurança viária.</p><div class="meta">10 questões · 15 minutos</div><a class="open-course" href="simulado-direcao.html">Iniciar simulado <span class="arrow">→</span></a></div></article>
-<article class="course"><div class="course-band"></div><div class="course-body"><div class="course-top"><span class="module">Módulo 04</span><span class="available">Disponível</span></div><h3>Primeiros socorros</h3><p>Avalie seus conhecimentos sobre atendimento inicial, sinalização de emergência e segurança das vítimas.</p><div class="meta">10 questões · 15 minutos</div><a class="open-course" href="simulado-socorros.html">Iniciar simulado <span class="arrow">→</span></a></div></article>
-<article class="course"><div class="course-band"></div><div class="course-body"><div class="course-top"><span class="module">Módulo 05</span><span class="available">Disponível</span></div><h3>Mecânica básica</h3><p>Teste seus conhecimentos sobre funcionamento do motor, painel de instrumentos e manutenção preventiva.</p><div class="meta">10 questões · 15 minutos</div><a class="open-course" href="simulado-mecanica.html">Iniciar simulado <span class="arrow">→</span></a></div></article>
-<article class="course"><div class="course-band"></div><div class="course-body"><div class="course-top"><span class="module">Módulo 06</span><span class="available">Disponível</span></div><h3>Meio ambiente e cidadania</h3><p>Avalie seus conhecimentos sobre preservação ambiental, poluição veicular e convívio social no trânsito.</p><div class="meta">10 questões · 15 minutos</div><a class="open-course" href="simulado-meioambiente.html">Iniciar simulado <span class="arrow">→</span></a></div></article>
-</section>
-<div id="message" class="notice" role="status" hidden></div>
+  <section class="hero">
+    <div class="eyebrow">Sua preparação continua aqui</div>
+    <h1 id="welcome-title">Olá, estudante!</h1>
+    <p>Escolha um tema e faça seu simulado. São questões de múltipla escolha para você praticar e acompanhar seu resultado.</p>
+  </section>
+
+  <div class="section-head">
+    <div><h2>Escolha seu simulado</h2><p>Todos os módulos estão disponíveis para você.</p></div>
+    <span class="total">6 SIMULADOS</span>
+  </div>
+
+  <section class="grid" aria-label="Seis simulados disponíveis">
+    <a class="card" href="simulado-detran.html">
+      <span class="card-icon" aria-hidden="true">🚘</span>
+      <span class="card-content"><span class="module">Módulo 01</span><h3>Trânsito geral</h3><p>Legislação, circulação, conduta, infrações e regras gerais do CTB.</p><span class="card-bottom"><span class="details">10 questões · 15 min</span><span class="start">Começar →</span></span></span>
+    </a>
+    <a class="card" href="simulado-sinalizacao.html">
+      <span class="card-icon" aria-hidden="true">🚦</span>
+      <span class="card-content"><span class="module">Módulo 02</span><h3>Sinalização</h3><p>Placas, marcas viárias, semáforos e gestos de trânsito.</p><span class="card-bottom"><span class="details">10 questões · 15 min</span><span class="start">Começar →</span></span></span>
+    </a>
+    <a class="card" href="simulado-direcao.html">
+      <span class="card-icon" aria-hidden="true">🛡️</span>
+      <span class="card-content"><span class="module">Módulo 03</span><h3>Direção defensiva</h3><p>Prevenção de acidentes, riscos, condições adversas e segurança.</p><span class="card-bottom"><span class="details">10 questões · 15 min</span><span class="start">Começar →</span></span></span>
+    </a>
+    <a class="card" href="simulado-socorros.html">
+      <span class="card-icon" aria-hidden="true">🩹</span>
+      <span class="card-content"><span class="module">Módulo 04</span><h3>Primeiros socorros</h3><p>Cuidados iniciais, proteção do local e acionamento de emergência.</p><span class="card-bottom"><span class="details">10 questões · 15 min</span><span class="start">Começar →</span></span></span>
+    </a>
+    <a class="card" href="simulado-mecanica.html">
+      <span class="card-icon" aria-hidden="true">🔧</span>
+      <span class="card-content"><span class="module">Módulo 05</span><h3>Mecânica básica</h3><p>Motor, pneus, freios, painel e manutenção preventiva.</p><span class="card-bottom"><span class="details">10 questões · 15 min</span><span class="start">Começar →</span></span></span>
+    </a>
+    <a class="card" href="simulado-meioambiente.html">
+      <span class="card-icon" aria-hidden="true">🌱</span>
+      <span class="card-content"><span class="module">Módulo 06</span><h3>Meio ambiente e cidadania</h3><p>Poluição, preservação, mobilidade e respeito no trânsito.</p><span class="card-bottom"><span class="details">10 questões · 15 min</span><span class="start">Começar →</span></span></span>
+    </a>
+  </section>
+  <div id="message" class="notice" role="alert"></div>
 </main>
 <footer>Simu.MS · Sua preparação começa aqui.</footer>
+
 <script>
 (() => {
- 'use strict';
- const SUPABASE_URL='https://ylirwapvmvjmrceizlnk.supabase.co';
- const SUPABASE_ANON_KEY='sb_publishable_CbkVeeESCi8f9u3YCcr2DA_DpOSm9ec';
- const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- const message=document.getElementById('message');
- async function init(){
+'use strict';
+const SUPABASE_URL='https://ylirwapvmvjmrceizlnk.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_CbkVeeESCi8f9u3YCcr2DA_DpOSm9ec';
+const message=document.getElementById('message');
+const logoutButton=document.getElementById('logout-btn');
+
+if(!window.supabase?.createClient){
+  message.textContent='Não foi possível carregar a autenticação. Verifique sua conexão e atualize a página.';
+  message.style.display='block';
+  logoutButton.disabled=true;
+  return;
+}
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+async function init(){
   try{
-   const {data,error}=await client.auth.getSession();
-   if(error) throw error;
-   if(!data.session){location.replace('index.html');return;}
-   const user=data.session.user;
-   const {data:profile,error:profileError}=await client.from('profiles').select('full_name,role').eq('id',user.id).maybeSingle();
-   if(profileError) throw profileError;
-   if(!profile){location.replace('index.html');return;}
-   if(String(profile.role||'').trim().toLowerCase()==='admin'){location.replace('index.html');return;}
-   document.getElementById('welcome-title').textContent='Olá, '+(profile.full_name||user.email||'estudante')+'!';
+    const {data,error}=await client.auth.getSession();
+    if(error) throw error;
+    if(!data.session){window.location.replace('index.html');return;}
+    const user=data.session.user;
+    const {data:profile,error:profileError}=await client.from('profiles')
+      .select('full_name,role').eq('id',user.id).maybeSingle();
+    if(profileError) throw profileError;
+    if(!profile){window.location.replace('index.html');return;}
+    if(String(profile.role||'').trim().toLowerCase()==='admin'){
+      window.location.replace('index.html');return;
+    }
+    document.getElementById('welcome-title').textContent=
+      'Olá, '+(profile.full_name||user.email||'estudante')+'!';
   }catch(error){
-   console.error('Erro ao verificar acesso:',error);
-   message.hidden=false;message.className='notice error';message.textContent='Não foi possível verificar seu acesso. Atualize a página ou entre novamente. '+(error.message||'');
+    console.error('Erro ao verificar acesso:',error);
+    message.textContent='Não foi possível verificar seu acesso. Atualize a página ou entre novamente. '+(error.message||'');
+    message.style.display='block';
   }
- }
- document.getElementById('logout-btn').addEventListener('click',async()=>{
-  const button=document.getElementById('logout-btn');button.disabled=true;button.textContent='Saindo...';
-  const {error}=await client.auth.signOut();
-  if(error){button.disabled=false;button.textContent='Sair da conta';message.hidden=false;message.className='notice error';message.textContent='Não foi possível sair: '+error.message;return;}
-  location.replace('index.html');
- });
- init();
+}
+
+logoutButton.addEventListener('click',async()=>{
+  logoutButton.disabled=true;
+  logoutButton.textContent='Saindo...';
+  try{
+    const {error}=await client.auth.signOut();
+    if(error) throw error;
+    window.location.replace('index.html');
+  }catch(error){
+    logoutButton.disabled=false;
+    logoutButton.textContent='Sair da conta';
+    message.textContent='Não foi possível sair: '+(error.message||'tente novamente.');
+    message.style.display='block';
+  }
+});
+init();
 })();
 </script>
 </body>
