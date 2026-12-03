@@ -28,7 +28,7 @@ try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:wind
 });
 form.addEventListener('submit',async e=>{
 e.preventDefault();button.disabled=true;button.textContent='Entrando...';message.className='message';
-try{const {data,error}=await client.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});if(error)throw error;if(!data.user)throw new Error('Não foi possível confirmar o acesso.');window.location.replace('index.html')}
+try{const {data,error}=await client.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});if(error)throw error;if(!data.user)throw new Error('Não foi possível confirmar o acesso.')window.location.replace('area-aluno.htm'); }
 catch(e){showMessage(errorMessage(e));button.disabled=false;button.textContent='Entrar na minha conta'}
 });
 
