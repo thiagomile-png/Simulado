@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>Simulado — Meio ambiente e cidadania | Simu.MS</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--green:#23845b;--page:#f3f6fa;--ink:#203247;--muted:#68798b;--line:#e1e8ef;--accent:#267b78}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{background:var(--navy);color:#fff;padding:15px max(4%,calc((100% - 900px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:25px;font-weight:900}.logo span{color:#35d39a}
+.back{color:#dceaf5;text-decoration:none;font-size:13px;font-weight:750}
+main{width:min(760px,92%);margin:30px auto 55px}
+.top{background:linear-gradient(115deg,#102b46,#1769aa);color:#fff;border-radius:21px;padding:24px;margin-bottom:18px}
+.kicker{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#c9e8df;font-weight:900}
+h1{font-size:clamp(25px,5vw,34px);margin:8px 0 5px;line-height:1.15}
+.top p{margin:0;color:#e0edf6;font-size:14px}
+.progress-wrap{margin-top:20px;display:flex;align-items:center;gap:12px}
+.progress-track{height:8px;background:#ffffff35;border-radius:20px;overflow:hidden;flex:1}
+.progress-fill{height:100%;width:0;background:#35d39a;border-radius:20px;transition:width .2s}
+.progress-label{font-size:12px;font-weight:800;white-space:nowrap}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,30px);box-shadow:0 8px 26px #102b460d}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+.question{font-size:clamp(19px,3.5vw,24px);line-height:1.4;color:var(--navy);margin:22px 0}
+.answers{display:grid;gap:11px}
+.answer{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:15px;border:1.5px solid #dce5ed;border-radius:13px;background:#fff;color:var(--ink);font:inherit;line-height:1.45;cursor:pointer;transition:.15s}
+.answer:hover:not(:disabled){border-color:var(--accent);background:#f8fafc}
+.letter{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:9px;background:#edf2f7;color:var(--navy);font-size:13px;font-weight:900}
+.answer.correct{border-color:#23845b;background:#edf8f1}
+.answer.correct .letter{background:#23845b;color:#fff}
+.answer.wrong{border-color:#c94b45;background:#fff2f1}
+.answer.wrong .letter{background:#c94b45;color:#fff}
+.answer:disabled{cursor:default;opacity:1}
+.feedback{display:none;margin-top:17px;padding:14px;border-radius:12px;font-size:14px;line-height:1.55}
+.feedback.show{display:block}.feedback.good{background:#edf8f1;color:#17623f}.feedback.bad{background:#fff2f1;color:#96352f}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.btn{border:0;border-radius:11px;padding:13px 19px;background:var(--navy);color:#fff;font:inherit;font-size:13px;font-weight:850;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.secondary{background:#eaf0f5;color:var(--navy)}
+.result{text-align:center;padding:15px 5px}
+.score{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;margin:20px auto;background:#e9f6ef;color:#176b46;font-size:30px;font-weight:950;border:8px solid #cce8d9}
+.result h2{color:var(--navy);font-size:27px;margin:10px 0}
+.result p{color:var(--muted);line-height:1.6}
+.result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.small{font-size:12px;color:var(--muted);text-align:center;margin:17px 0 0}
+[hidden]{display:none!important}
+@media(max-width:520px){header{padding:13px 4%}main{margin-top:19px}.top{padding:21px;border-radius:17px}.panel{border-radius:16px}.actions{align-items:stretch}.actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="logo">Simu<span>.MS</span></div><a class="back" href="area-aluno.html">← Área do aluno</a></header>
+<main>
+<section class="top">
+<div class="kicker">🌱 · Simulado por tema</div>
+<h1>Meio ambiente e cidadania</h1>
+<p>Convivência, sustentabilidade e responsabilidade no trânsito</p>
+<div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><span class="progress-label" id="progress-label">Questão 1 de 10</span></div>
+</section>
+<section class="panel" id="quiz-panel">
+<div class="meta"><span id="question-count">QUESTÃO 01 DE 10</span><span>3 alternativas · A, B ou C</span></div>
+<h2 class="question" id="question-text"></h2>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+<div class="actions"><button class="btn secondary" id="exit-btn" type="button">Sair do simulado</button><button class="btn" id="next-btn" type="button" disabled>Próxima pergunta →</button></div>
+</section>
+<section class="panel result" id="result-panel" hidden>
+<div class="kicker" style="color:var(--accent)">Simulado concluído</div>
+<div class="score" id="score-circle">0/10</div>
+<h2 id="result-title">Resultado</h2>
+<p id="result-description"></p>
+<div class="result-actions"><button class="btn" id="retry-btn" type="button">Refazer com novas perguntas</button><a class="btn secondary" href="area-aluno.html" style="text-decoration:none;display:inline-flex;align-items:center">Voltar aos simulados</a></div>
+</section>
+<p class="small">Simu.MS · Questões de estudo para preparação da prova teórica.</p>
+</main>
+<script>
+(() => {
+'use strict';
+const BANK=[["Uma atitude que ajuda a reduzir a poluição do ar é:", ["Retirar o catalisador.", "Manter o veículo regulado e fazer manutenção preventiva.", "Acelerar parado por longos períodos."], 1, "A manutenção adequada ajuda a reduzir emissões e melhora a eficiência do veículo."], ["Jogar lixo pela janela do veículo:", ["É uma atitude sem consequência.", "Ajuda a manter a via limpa.", "Prejudica o ambiente e pode gerar penalidade."], 2, "O descarte de lixo nas vias causa poluição e pode configurar infração de trânsito."], ["A buzina deve ser utilizada:", ["Em toque breve, como advertência, nas situações permitidas.", "Continuamente para apressar pedestres.", "Para cumprimentar conhecidos em qualquer local."], 0, "A buzina deve ser usada em toque breve para advertências necessárias, respeitando as restrições legais."], ["Uma forma de economizar combustível e reduzir emissões é:", ["Acelerar e frear bruscamente.", "Manter velocidade adequada e evitar acelerações desnecessárias.", "Deixar o motor ligado durante paradas longas."], 1, "Condução suave e manutenção adequada reduzem consumo e emissões."], ["O catalisador do veículo contribui para:", ["Aumentar o volume do som.", "Refrigerar os pneus.", "Reduzir a emissão de poluentes no escapamento."], 2, "O catalisador transforma parte dos gases nocivos em substâncias menos prejudiciais."], ["Respeitar vagas reservadas a pessoas com deficiência e idosos é:", ["Uma atitude de cidadania e respeito às regras de acessibilidade.", "Opcional quando a parada é rápida.", "Permitido sem credencial se o veículo estiver ligado."], 0, "As vagas reservadas garantem acessibilidade e só podem ser usadas conforme as regras e credenciais exigidas."], ["A poluição sonora no trânsito pode ser reduzida:", ["Usando buzina em todos os cruzamentos.", "Evitando ruídos desnecessários e mantendo o veículo em boas condições.", "Retirando o silenciador."], 1, "Evitar buzinas desnecessárias e manter escapamento adequado reduz ruído."], ["Ao encontrar um pedestre idoso atravessando com dificuldade, o condutor deve:", ["Acelerar para liberar a via.", "Buzinar para que ande mais rápido.", "Aguardar com paciência e garantir a travessia segura."], 2, "Respeito e paciência protegem usuários mais vulneráveis da via."], ["O transporte coletivo pode contribuir para o meio ambiente porque:", ["Pode reduzir a quantidade de veículos individuais em circulação.", "Sempre elimina toda emissão de poluentes.", "Não ocupa espaço viário."], 0, "O uso eficiente do transporte coletivo pode reduzir o número de veículos individuais e os impactos por passageiro."], ["A prática de carona solidária pode:", ["Aumentar obrigatoriamente o número de carros.", "Diminuir a quantidade de veículos em circulação quando substitui viagens individuais.", "Dispensar o uso do cinto."], 1, "Compartilhar viagens pode reduzir veículos nas ruas e o consumo total de combustível."], ["O óleo lubrificante usado deve ser:", ["Jogado no solo.", "Despejado na rede pluvial.", "Entregue a ponto de coleta ou estabelecimento autorizado."], 2, "Óleo usado é resíduo contaminante e deve ser destinado corretamente para coleta e reciclagem."], ["Uma atitude cidadã no trânsito é:", ["Respeitar pedestres, ciclistas e demais usuários da via.", "Impedir a passagem de quem caminha.", "Usar a calçada para estacionar."], 0, "O trânsito é um espaço compartilhado e exige respeito e proteção aos usuários mais vulneráveis."], ["Manter pneus calibrados corretamente pode:", ["Aumentar a poluição sonora.", "Reduzir consumo de combustível e desgaste dos pneus.", "Eliminar a necessidade de manutenção."], 1, "A calibragem adequada melhora eficiência, segurança e durabilidade dos pneus."], ["A fumaça excessiva emitida por um veículo pode indicar:", ["Que o veículo está mais econômico.", "Que o motor está novo.", "Falha de manutenção e aumento da poluição."], 2, "Emissões anormais podem indicar defeitos que precisam ser corrigidos."], ["Ao lavar o veículo, uma prática mais consciente é:", ["Evitar desperdício de água e utilizar local adequado para descarte da água usada.", "Lavar sobre bueiros com produtos químicos.", "Deixar a mangueira aberta continuamente."], 0, "O uso racional da água e o descarte correto evitam desperdício e contaminação."], ["A acessibilidade no trânsito busca:", ["Priorizar apenas veículos maiores.", "Garantir condições de deslocamento seguro e autônomo para todas as pessoas.", "Retirar rampas das calçadas."], 1, "A acessibilidade permite que pessoas com diferentes necessidades utilizem os espaços e serviços com segurança."], ["A faixa de pedestres deve ser respeitada porque:", ["É apenas uma pintura decorativa.", "Serve como área de estacionamento rápido.", "Organiza e protege a travessia de quem caminha."], 2, "A faixa é espaço de travessia e deve ser respeitada pelos condutores."], ["Descartar pilhas e baterias no lixo comum pode:", ["Contaminar o ambiente; o correto é procurar coleta específica.", "Melhorar a reciclagem.", "Não causar qualquer impacto."], 0, "Pilhas e baterias podem conter substâncias nocivas e devem seguir canais de coleta apropriados."], ["O uso racional do veículo inclui:", ["Fazer trajetos curtos sempre com o motor acelerado.", "Planejar deslocamentos e combinar tarefas para evitar viagens desnecessárias.", "Manter o motor ligado enquanto espera por muito tempo."], 1, "Planejar rotas e agrupar deslocamentos pode reduzir consumo, emissões e congestionamentos."], ["A convivência segura no trânsito depende:", ["Somente da fiscalização.", "Apenas de motoristas profissionais.", "Da responsabilidade e cooperação de todos os usuários da via."], 2, "Um trânsito mais seguro depende do comportamento responsável de condutores, pedestres, ciclistas e demais usuários."]];
+const TOTAL=10;
+const LETTERS=['A','B','C'];
+let questions=[], current=0, score=0, answered=false;
+const $=id=>document.getElementById(id);
+function shuffle(items){
+ const a=[...items];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+function startQuiz(){
+ questions=shuffle(BANK).slice(0,TOTAL);
+ current=0;score=0;answered=false;
+ $('quiz-panel').hidden=false;$('result-panel').hidden=true;
+ renderQuestion();
+}
+function renderQuestion(){
+ answered=false;
+ const q=questions[current];
+ $('question-count').textContent=`QUESTÃO ${String(current+1).padStart(2,'0')} DE ${TOTAL}`;
+ $('progress-label').textContent=`Questão ${current+1} de ${TOTAL}`;
+ $('progress-fill').style.width=`${(current/TOTAL)*100}%`;
+ $('question-text').textContent=q[0];
+ $('answers').innerHTML='';
+ $('feedback').className='feedback';
+ $('feedback').textContent='';
+ $('next-btn').disabled=true;
+ $('next-btn').textContent=current===TOTAL-1?'Ver resultado →':'Próxima pergunta →';
+ q[1].forEach((option,index)=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='answer';
+  const letter=document.createElement('span');letter.className='letter';letter.textContent=LETTERS[index];
+  const text=document.createElement('span');text.textContent=option;
+  button.append(letter,text);
+  button.addEventListener('click',()=>selectAnswer(index));
+  $('answers').appendChild(button);
+ });
+}
+function selectAnswer(selected){
+ if(answered)return;
+ answered=true;
+ const q=questions[current], correct=q[2];
+ if(selected===correct)score++;
+ [...$('answers').children].forEach((button,index)=>{
+  button.disabled=true;
+  if(index===correct)button.classList.add('correct');
+  else if(index===selected)button.classList.add('wrong');
+ });
+ const good=selected===correct;
+ $('feedback').className='feedback show '+(good?'good':'bad');
+ $('feedback').textContent=(good?'Resposta correta! ':'Não foi dessa vez. A resposta correta é '+LETTERS[correct]+'. ')+q[3];
+ $('next-btn').disabled=false;
+}
+function showResult(){
+ $('quiz-panel').hidden=true;$('result-panel').hidden=false;
+ $('progress-fill').style.width='100%';
+ $('progress-label').textContent='Concluído';
+ $('score-circle').textContent=score+'/'+TOTAL;
+ $('result-title').textContent=score>=8?'Excelente desempenho!':score>=6?'Bom trabalho!':'Continue praticando!';
+ $('result-description').textContent=`Você acertou ${score} de ${TOTAL} questões (${Math.round(score/TOTAL*100)}%). Refaça o simulado para praticar com outras perguntas.`;
+}
+$('next-btn').addEventListener('click',()=>{
+ if(!answered)return;
+ if(current<TOTAL-1){current++;renderQuestion();}
+ else showResult();
+});
+$('retry-btn').addEventListener('click',startQuiz);
+$('exit-btn').addEventListener('click',()=>{window.location.href='area-aluno.html';});
+startQuiz();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>Simulado — Sinalização | Simu.MS</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--green:#23845b;--page:#f3f6fa;--ink:#203247;--muted:#68798b;--line:#e1e8ef;--accent:#a65b13}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{background:var(--navy);color:#fff;padding:15px max(4%,calc((100% - 900px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:25px;font-weight:900}.logo span{color:#35d39a}
+.back{color:#dceaf5;text-decoration:none;font-size:13px;font-weight:750}
+main{width:min(760px,92%);margin:30px auto 55px}
+.top{background:linear-gradient(115deg,#102b46,#1769aa);color:#fff;border-radius:21px;padding:24px;margin-bottom:18px}
+.kicker{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#c9e8df;font-weight:900}
+h1{font-size:clamp(25px,5vw,34px);margin:8px 0 5px;line-height:1.15}
+.top p{margin:0;color:#e0edf6;font-size:14px}
+.progress-wrap{margin-top:20px;display:flex;align-items:center;gap:12px}
+.progress-track{height:8px;background:#ffffff35;border-radius:20px;overflow:hidden;flex:1}
+.progress-fill{height:100%;width:0;background:#35d39a;border-radius:20px;transition:width .2s}
+.progress-label{font-size:12px;font-weight:800;white-space:nowrap}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,30px);box-shadow:0 8px 26px #102b460d}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+.question{font-size:clamp(19px,3.5vw,24px);line-height:1.4;color:var(--navy);margin:22px 0}
+.answers{display:grid;gap:11px}
+.answer{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:15px;border:1.5px solid #dce5ed;border-radius:13px;background:#fff;color:var(--ink);font:inherit;line-height:1.45;cursor:pointer;transition:.15s}
+.answer:hover:not(:disabled){border-color:var(--accent);background:#f8fafc}
+.letter{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:9px;background:#edf2f7;color:var(--navy);font-size:13px;font-weight:900}
+.answer.correct{border-color:#23845b;background:#edf8f1}
+.answer.correct .letter{background:#23845b;color:#fff}
+.answer.wrong{border-color:#c94b45;background:#fff2f1}
+.answer.wrong .letter{background:#c94b45;color:#fff}
+.answer:disabled{cursor:default;opacity:1}
+.feedback{display:none;margin-top:17px;padding:14px;border-radius:12px;font-size:14px;line-height:1.55}
+.feedback.show{display:block}.feedback.good{background:#edf8f1;color:#17623f}.feedback.bad{background:#fff2f1;color:#96352f}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.btn{border:0;border-radius:11px;padding:13px 19px;background:var(--navy);color:#fff;font:inherit;font-size:13px;font-weight:850;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.secondary{background:#eaf0f5;color:var(--navy)}
+.result{text-align:center;padding:15px 5px}
+.score{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;margin:20px auto;background:#e9f6ef;color:#176b46;font-size:30px;font-weight:950;border:8px solid #cce8d9}
+.result h2{color:var(--navy);font-size:27px;margin:10px 0}
+.result p{color:var(--muted);line-height:1.6}
+.result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.small{font-size:12px;color:var(--muted);text-align:center;margin:17px 0 0}
+[hidden]{display:none!important}
+@media(max-width:520px){header{padding:13px 4%}main{margin-top:19px}.top{padding:21px;border-radius:17px}.panel{border-radius:16px}.actions{align-items:stretch}.actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="logo">Simu<span>.MS</span></div><a class="back" href="area-aluno.html">← Área do aluno</a></header>
+<main>
+<section class="top">
+<div class="kicker">🚦 · Simulado por tema</div>
+<h1>Sinalização</h1>
+<p>Placas, marcas viárias, semáforos e gestos</p>
+<div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><span class="progress-label" id="progress-label">Questão 1 de 10</span></div>
+</section>
+<section class="panel" id="quiz-panel">
+<div class="meta"><span id="question-count">QUESTÃO 01 DE 10</span><span>3 alternativas · A, B ou C</span></div>
+<h2 class="question" id="question-text"></h2>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+<div class="actions"><button class="btn secondary" id="exit-btn" type="button">Sair do simulado</button><button class="btn" id="next-btn" type="button" disabled>Próxima pergunta →</button></div>
+</section>
+<section class="panel result" id="result-panel" hidden>
+<div class="kicker" style="color:var(--accent)">Simulado concluído</div>
+<div class="score" id="score-circle">0/10</div>
+<h2 id="result-title">Resultado</h2>
+<p id="result-description"></p>
+<div class="result-actions"><button class="btn" id="retry-btn" type="button">Refazer com novas perguntas</button><a class="btn secondary" href="area-aluno.html" style="text-decoration:none;display:inline-flex;align-items:center">Voltar aos simulados</a></div>
+</section>
+<p class="small">Simu.MS · Questões de estudo para preparação da prova teórica.</p>
+</main>
+<script>
+(() => {
+'use strict';
+const BANK=[["A placa octogonal vermelha com a palavra PARE determina:", ["Reduzir a velocidade se houver veículos.", "Parada obrigatória.", "Preferência para seguir."], 1, "A placa R-1 determina parada obrigatória antes de entrar ou cruzar a via."], ["A placa triangular com borda vermelha geralmente indica:", ["Advertência sobre condição ou perigo à frente.", "Serviço auxiliar obrigatório.", "Fim de proibição."], 0, "Placas de advertência alertam para condições potencialmente perigosas ou situações à frente."], ["Uma placa circular com borda vermelha e o número 40 indica:", ["Velocidade mínima de 40 km/h.", "Recomendação de 40 km/h.", "Velocidade máxima permitida de 40 km/h."], 2, "A placa regulamenta a velocidade máxima permitida no trecho."], ["A faixa amarela contínua separando fluxos opostos indica, em regra:", ["Ultrapassagem permitida nos dois sentidos.", "Proibição de ultrapassar ou transpor a linha, conforme a marcação.", "Estacionamento permitido."], 1, "A linha amarela contínua simples ou dupla restringe a transposição e a ultrapassagem conforme o tipo de marcação."], ["A luz vermelha do semáforo significa:", ["Parada obrigatória.", "Atenção e passagem livre.", "Preferência para pedestres apenas."], 0, "A luz vermelha determina que o condutor pare antes da linha de retenção."], ["A luz verde do semáforo indica:", ["Parada obrigatória.", "Permissão para avançar, observadas as condições de segurança.", "Que pedestres devem aguardar sempre."], 1, "A luz verde permite seguir, desde que a passagem esteja livre e a manobra seja segura."], ["A placa azul com a letra E cortada por faixa vermelha indica:", ["Estacionamento permitido.", "Área escolar.", "Proibido estacionar."], 2, "A sinalização indica proibição de estacionamento."], ["A faixa de pedestres é uma marcação destinada a:", ["Orientar e proporcionar local de travessia aos pedestres.", "Reservar espaço para motocicletas.", "Indicar local de ultrapassagem."], 0, "A faixa demarca local próprio para a travessia de pedestres."], ["A placa amarela indicando curva acentuada serve para:", ["Informar posto de combustível.", "Advertir sobre curva à frente.", "Indicar limite de velocidade obrigatório de 10 km/h."], 1, "Placas de advertência informam previamente sobre curvas e outras condições da via."], ["O gesto do agente de trânsito com o braço levantado verticalmente significa:", ["Siga em frente.", "Atenção: diminuir a velocidade.", "Ordem de parada obrigatória para todos os veículos."], 2, "O braço levantado verticalmente indica ordem de parada obrigatória para os veículos."], ["A placa de sentido proibido indica:", ["Que é proibido entrar naquela via ou pista no sentido indicado.", "Que a via é mão dupla.", "Que somente ônibus podem entrar."], 0, "A placa R-3 proíbe a entrada de veículos no sentido indicado."], ["Uma placa com a letra E dentro de círculo azul, sem faixa vermelha, indica:", ["Proibido parar.", "Estacionamento regulamentado.", "Ponto de ônibus."], 1, "A placa indica local onde o estacionamento é permitido ou regulamentado."], ["A linha branca seccionada entre faixas no mesmo sentido geralmente:", ["Proíbe qualquer mudança de faixa.", "Indica divisão de fluxos opostos.", "Permite mudança de faixa quando segura."], 2, "A linha seccionada branca separa fluxos de mesmo sentido e permite transposição quando segura."], ["A placa de advertência com desenho de crianças indica:", ["Área escolar ou possibilidade de circulação de escolares.", "Proibição de circulação de crianças.", "Estacionamento exclusivo."], 0, "A placa alerta para área escolar ou presença de escolares nas proximidades."], ["A sinalização horizontal pintada no pavimento tem como função:", ["Substituir sempre os semáforos.", "Organizar, orientar e controlar o fluxo de trânsito.", "Indicar somente locais turísticos."], 1, "As marcas viárias complementam a sinalização vertical e organizam os movimentos na via."], ["A placa de contramão costuma ser:", ["Amarela e triangular.", "Verde e retangular.", "Vermelha e branca, com faixa horizontal."], 2, "A placa R-3 é circular, com fundo branco, borda vermelha e faixa horizontal vermelha."], ["A luz amarela intermitente do semáforo alerta o condutor para:", ["Atenção e necessidade de atravessar com cuidado.", "Acelerar sem reduzir.", "Parada obrigatória em qualquer circunstância."], 0, "A luz amarela intermitente indica atenção; o condutor deve reduzir e observar as condições de segurança."], ["A placa que indica passagem de pedestres é classificada como:", ["Indicação turística.", "Advertência.", "Regulamentação de velocidade."], 1, "A placa de passagem sinalizada de pedestres é de advertência."], ["Quando a sinalização de trânsito estiver sendo realizada por agente, suas ordens:", ["Valem apenas para veículos oficiais.", "Podem ser ignoradas se o semáforo estiver verde.", "Prevalecem sobre as demais normas e sinais, nos termos do CTB."], 2, "As ordens do agente de trânsito prevalecem sobre as indicações dos sinais e demais normas de circulação."], ["Uma linha de retenção pintada antes da faixa de pedestres indica:", ["Local onde o veículo deve parar quando a sinalização exigir.", "Limite para estacionar motos.", "Início de faixa exclusiva."], 0, "A linha de retenção marca o ponto onde o veículo deve parar diante da sinalização de parada."]];
+const TOTAL=10;
+const LETTERS=['A','B','C'];
+let questions=[], current=0, score=0, answered=false;
+const $=id=>document.getElementById(id);
+function shuffle(items){
+ const a=[...items];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+function startQuiz(){
+ questions=shuffle(BANK).slice(0,TOTAL);
+ current=0;score=0;answered=false;
+ $('quiz-panel').hidden=false;$('result-panel').hidden=true;
+ renderQuestion();
+}
+function renderQuestion(){
+ answered=false;
+ const q=questions[current];
+ $('question-count').textContent=`QUESTÃO ${String(current+1).padStart(2,'0')} DE ${TOTAL}`;
+ $('progress-label').textContent=`Questão ${current+1} de ${TOTAL}`;
+ $('progress-fill').style.width=`${(current/TOTAL)*100}%`;
+ $('question-text').textContent=q[0];
+ $('answers').innerHTML='';
+ $('feedback').className='feedback';
+ $('feedback').textContent='';
+ $('next-btn').disabled=true;
+ $('next-btn').textContent=current===TOTAL-1?'Ver resultado →':'Próxima pergunta →';
+ q[1].forEach((option,index)=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='answer';
+  const letter=document.createElement('span');letter.className='letter';letter.textContent=LETTERS[index];
+  const text=document.createElement('span');text.textContent=option;
+  button.append(letter,text);
+  button.addEventListener('click',()=>selectAnswer(index));
+  $('answers').appendChild(button);
+ });
+}
+function selectAnswer(selected){
+ if(answered)return;
+ answered=true;
+ const q=questions[current], correct=q[2];
+ if(selected===correct)score++;
+ [...$('answers').children].forEach((button,index)=>{
+  button.disabled=true;
+  if(index===correct)button.classList.add('correct');
+  else if(index===selected)button.classList.add('wrong');
+ });
+ const good=selected===correct;
+ $('feedback').className='feedback show '+(good?'good':'bad');
+ $('feedback').textContent=(good?'Resposta correta! ':'Não foi dessa vez. A resposta correta é '+LETTERS[correct]+'. ')+q[3];
+ $('next-btn').disabled=false;
+}
+function showResult(){
+ $('quiz-panel').hidden=true;$('result-panel').hidden=false;
+ $('progress-fill').style.width='100%';
+ $('progress-label').textContent='Concluído';
+ $('score-circle').textContent=score+'/'+TOTAL;
+ $('result-title').textContent=score>=8?'Excelente desempenho!':score>=6?'Bom trabalho!':'Continue praticando!';
+ $('result-description').textContent=`Você acertou ${score} de ${TOTAL} questões (${Math.round(score/TOTAL*100)}%). Refaça o simulado para praticar com outras perguntas.`;
+}
+$('next-btn').addEventListener('click',()=>{
+ if(!answered)return;
+ if(current<TOTAL-1){current++;renderQuestion();}
+ else showResult();
+});
+$('retry-btn').addEventListener('click',startQuiz);
+$('exit-btn').addEventListener('click',()=>{window.location.href='area-aluno.html';});
+startQuiz();
+})();
+</script>
+</body>
+</html>

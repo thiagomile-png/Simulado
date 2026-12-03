@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>Simulado — Direção defensiva | Simu.MS</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--green:#23845b;--page:#f3f6fa;--ink:#203247;--muted:#68798b;--line:#e1e8ef;--accent:#23845b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{background:var(--navy);color:#fff;padding:15px max(4%,calc((100% - 900px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:25px;font-weight:900}.logo span{color:#35d39a}
+.back{color:#dceaf5;text-decoration:none;font-size:13px;font-weight:750}
+main{width:min(760px,92%);margin:30px auto 55px}
+.top{background:linear-gradient(115deg,#102b46,#1769aa);color:#fff;border-radius:21px;padding:24px;margin-bottom:18px}
+.kicker{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#c9e8df;font-weight:900}
+h1{font-size:clamp(25px,5vw,34px);margin:8px 0 5px;line-height:1.15}
+.top p{margin:0;color:#e0edf6;font-size:14px}
+.progress-wrap{margin-top:20px;display:flex;align-items:center;gap:12px}
+.progress-track{height:8px;background:#ffffff35;border-radius:20px;overflow:hidden;flex:1}
+.progress-fill{height:100%;width:0;background:#35d39a;border-radius:20px;transition:width .2s}
+.progress-label{font-size:12px;font-weight:800;white-space:nowrap}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,30px);box-shadow:0 8px 26px #102b460d}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+.question{font-size:clamp(19px,3.5vw,24px);line-height:1.4;color:var(--navy);margin:22px 0}
+.answers{display:grid;gap:11px}
+.answer{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:15px;border:1.5px solid #dce5ed;border-radius:13px;background:#fff;color:var(--ink);font:inherit;line-height:1.45;cursor:pointer;transition:.15s}
+.answer:hover:not(:disabled){border-color:var(--accent);background:#f8fafc}
+.letter{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:9px;background:#edf2f7;color:var(--navy);font-size:13px;font-weight:900}
+.answer.correct{border-color:#23845b;background:#edf8f1}
+.answer.correct .letter{background:#23845b;color:#fff}
+.answer.wrong{border-color:#c94b45;background:#fff2f1}
+.answer.wrong .letter{background:#c94b45;color:#fff}
+.answer:disabled{cursor:default;opacity:1}
+.feedback{display:none;margin-top:17px;padding:14px;border-radius:12px;font-size:14px;line-height:1.55}
+.feedback.show{display:block}.feedback.good{background:#edf8f1;color:#17623f}.feedback.bad{background:#fff2f1;color:#96352f}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.btn{border:0;border-radius:11px;padding:13px 19px;background:var(--navy);color:#fff;font:inherit;font-size:13px;font-weight:850;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.secondary{background:#eaf0f5;color:var(--navy)}
+.result{text-align:center;padding:15px 5px}
+.score{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;margin:20px auto;background:#e9f6ef;color:#176b46;font-size:30px;font-weight:950;border:8px solid #cce8d9}
+.result h2{color:var(--navy);font-size:27px;margin:10px 0}
+.result p{color:var(--muted);line-height:1.6}
+.result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.small{font-size:12px;color:var(--muted);text-align:center;margin:17px 0 0}
+[hidden]{display:none!important}
+@media(max-width:520px){header{padding:13px 4%}main{margin-top:19px}.top{padding:21px;border-radius:17px}.panel{border-radius:16px}.actions{align-items:stretch}.actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="logo">Simu<span>.MS</span></div><a class="back" href="area-aluno.html">← Área do aluno</a></header>
+<main>
+<section class="top">
+<div class="kicker">🛡️ · Simulado por tema</div>
+<h1>Direção defensiva</h1>
+<p>Prevenção de riscos e condução segura</p>
+<div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><span class="progress-label" id="progress-label">Questão 1 de 10</span></div>
+</section>
+<section class="panel" id="quiz-panel">
+<div class="meta"><span id="question-count">QUESTÃO 01 DE 10</span><span>3 alternativas · A, B ou C</span></div>
+<h2 class="question" id="question-text"></h2>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+<div class="actions"><button class="btn secondary" id="exit-btn" type="button">Sair do simulado</button><button class="btn" id="next-btn" type="button" disabled>Próxima pergunta →</button></div>
+</section>
+<section class="panel result" id="result-panel" hidden>
+<div class="kicker" style="color:var(--accent)">Simulado concluído</div>
+<div class="score" id="score-circle">0/10</div>
+<h2 id="result-title">Resultado</h2>
+<p id="result-description"></p>
+<div class="result-actions"><button class="btn" id="retry-btn" type="button">Refazer com novas perguntas</button><a class="btn secondary" href="area-aluno.html" style="text-decoration:none;display:inline-flex;align-items:center">Voltar aos simulados</a></div>
+</section>
+<p class="small">Simu.MS · Questões de estudo para preparação da prova teórica.</p>
+</main>
+<script>
+(() => {
+'use strict';
+const BANK=[["Direção defensiva é a forma de dirigir que busca:", ["Chegar mais rápido que os demais.", "Evitar acidentes, mesmo diante de erros de outros usuários e condições adversas.", "Usar a buzina para abrir caminho."], 1, "A direção defensiva envolve prevenção, atenção e antecipação de riscos."], ["Em pista molhada, a distância de frenagem tende a:", ["Diminuir sempre.", "Permanecer idêntica.", "Aumentar."], 2, "A água reduz a aderência dos pneus, podendo aumentar a distância necessária para parar."], ["Ao perceber que o veículo está aquaplanando, o condutor deve:", ["Tirar o pé do acelerador e evitar movimentos bruscos.", "Frear bruscamente e virar o volante rapidamente.", "Acelerar ao máximo."], 0, "É importante aliviar o acelerador, manter o volante firme e evitar frenagens ou movimentos bruscos."], ["A melhor atitude ao dirigir com sono é:", ["Abrir a janela e continuar por horas.", "Parar em local seguro e descansar.", "Aumentar o volume do rádio."], 1, "Sono compromete reflexos e atenção; o correto é interromper a viagem e descansar."], ["Manter distância do veículo à frente permite:", ["Impedir que outros veículos ultrapassem.", "Economizar combustível em qualquer situação.", "Ter tempo e espaço para reagir a imprevistos."], 2, "A distância de segurança oferece margem para reação e frenagem."], ["Em neblina intensa, recomenda-se:", ["Reduzir a velocidade, aumentar a distância e usar luz baixa.", "Usar farol alto continuamente.", "Seguir o veículo da frente bem de perto."], 0, "Farol baixo melhora a visibilidade sem refletir tanto na neblina; a velocidade deve ser reduzida."], ["O ponto cego é:", ["Uma área iluminada pelo farol.", "Uma região que não é vista diretamente pelos espelhos.", "Uma falha obrigatória do sistema de freios."], 1, "Pontos cegos são áreas ao redor do veículo que não aparecem nos espelhos; é necessário conferir antes de manobrar."], ["Ao sentir o veículo puxar para um lado durante a frenagem, o condutor deve:", ["Continuar dirigindo normalmente.", "Aumentar a velocidade para estabilizar.", "Reduzir com segurança e procurar verificar o sistema de freios."], 2, "Puxadas durante a frenagem podem indicar problema mecânico que exige avaliação."], ["Em uma descida longa e íngreme, o condutor deve:", ["Utilizar marcha adequada e freio motor.", "Descer em ponto morto.", "Manter o pé pressionando a embreagem."], 0, "A marcha adequada e o freio motor ajudam a controlar a velocidade e evitam sobrecarga dos freios."], ["Ao se aproximar de uma curva, o ideal é:", ["Frear bruscamente no meio da curva.", "Reduzir a velocidade antes de entrar e manter controle suave.", "Acelerar forte durante toda a curva."], 1, "A velocidade deve ser ajustada antes da curva para preservar estabilidade e aderência."], ["Dirigir sob efeito de álcool:", ["Melhora a confiança e os reflexos.", "É seguro se a viagem for curta.", "Compromete reflexos e julgamento e é proibido."], 2, "O álcool reduz a capacidade de reação e julgamento; dirigir sob sua influência é infração gravíssima."], ["Em caso de estouro de pneu em movimento, o condutor deve:", ["Segurar firme o volante, aliviar o acelerador e reduzir gradualmente.", "Pisar fundo no freio imediatamente.", "Virar bruscamente para o acostamento."], 0, "Manter o controle direcional e reduzir gradualmente ajuda a evitar perda de controle."], ["A manutenção preventiva contribui para:", ["Aumentar o consumo de combustível.", "Reduzir falhas e riscos de acidentes.", "Eliminar a necessidade de atenção ao dirigir."], 1, "A manutenção periódica mantém os sistemas do veículo em condições adequadas de segurança."], ["Ao dirigir à noite, o condutor deve:", ["Olhar diretamente para os faróis dos veículos contrários.", "Usar farol alto em qualquer situação.", "Reduzir a velocidade compatível com o alcance da iluminação e evitar ofuscamento."], 2, "A velocidade deve permitir parar dentro do trecho iluminado e visível."], ["Se outro condutor agir de forma agressiva, é mais seguro:", ["Manter a calma, evitar disputa e dar espaço.", "Responder com buzina e aproximação.", "Bloquear a passagem."], 0, "Evitar confronto e manter distância reduz a chance de conflito e acidente."], ["A fadiga ao volante pode causar:", ["Melhora da concentração.", "Redução da atenção e aumento do tempo de reação.", "Aumento permanente dos reflexos."], 1, "A fadiga prejudica atenção, percepção e tempo de resposta."], ["Em uma frenagem de emergência com ABS, o condutor deve:", ["Bombear o pedal repetidamente.", "Soltar o volante.", "Pressionar firmemente o freio e manter o controle da direção."], 2, "O ABS evita o travamento das rodas; em emergência, pressione o freio firmemente e direcione o veículo."], ["Transportar objetos soltos no interior do veículo:", ["Pode causar ferimentos em uma frenagem ou colisão.", "É sempre seguro em trajetos curtos.", "Melhora a distribuição de peso."], 0, "Objetos soltos podem ser projetados e atingir ocupantes; devem ser acomodados e presos."], ["Ao passar por uma área com ciclistas, o condutor deve:", ["Passar muito próximo para não invadir outra faixa.", "Reduzir a velocidade e manter distância lateral segura.", "Buzinar continuamente para que saiam da via."], 1, "É necessário preservar distância lateral e reduzir a velocidade ao ultrapassar ciclistas."], ["A melhor prevenção contra colisões traseiras é:", ["Frear sem motivo.", "Dirigir colado ao veículo da frente.", "Manter distância segura e observar o trânsito adiante."], 2, "A distância e a observação antecipada permitem reagir a desacelerações e paradas."]];
+const TOTAL=10;
+const LETTERS=['A','B','C'];
+let questions=[], current=0, score=0, answered=false;
+const $=id=>document.getElementById(id);
+function shuffle(items){
+ const a=[...items];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+function startQuiz(){
+ questions=shuffle(BANK).slice(0,TOTAL);
+ current=0;score=0;answered=false;
+ $('quiz-panel').hidden=false;$('result-panel').hidden=true;
+ renderQuestion();
+}
+function renderQuestion(){
+ answered=false;
+ const q=questions[current];
+ $('question-count').textContent=`QUESTÃO ${String(current+1).padStart(2,'0')} DE ${TOTAL}`;
+ $('progress-label').textContent=`Questão ${current+1} de ${TOTAL}`;
+ $('progress-fill').style.width=`${(current/TOTAL)*100}%`;
+ $('question-text').textContent=q[0];
+ $('answers').innerHTML='';
+ $('feedback').className='feedback';
+ $('feedback').textContent='';
+ $('next-btn').disabled=true;
+ $('next-btn').textContent=current===TOTAL-1?'Ver resultado →':'Próxima pergunta →';
+ q[1].forEach((option,index)=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='answer';
+  const letter=document.createElement('span');letter.className='letter';letter.textContent=LETTERS[index];
+  const text=document.createElement('span');text.textContent=option;
+  button.append(letter,text);
+  button.addEventListener('click',()=>selectAnswer(index));
+  $('answers').appendChild(button);
+ });
+}
+function selectAnswer(selected){
+ if(answered)return;
+ answered=true;
+ const q=questions[current], correct=q[2];
+ if(selected===correct)score++;
+ [...$('answers').children].forEach((button,index)=>{
+  button.disabled=true;
+  if(index===correct)button.classList.add('correct');
+  else if(index===selected)button.classList.add('wrong');
+ });
+ const good=selected===correct;
+ $('feedback').className='feedback show '+(good?'good':'bad');
+ $('feedback').textContent=(good?'Resposta correta! ':'Não foi dessa vez. A resposta correta é '+LETTERS[correct]+'. ')+q[3];
+ $('next-btn').disabled=false;
+}
+function showResult(){
+ $('quiz-panel').hidden=true;$('result-panel').hidden=false;
+ $('progress-fill').style.width='100%';
+ $('progress-label').textContent='Concluído';
+ $('score-circle').textContent=score+'/'+TOTAL;
+ $('result-title').textContent=score>=8?'Excelente desempenho!':score>=6?'Bom trabalho!':'Continue praticando!';
+ $('result-description').textContent=`Você acertou ${score} de ${TOTAL} questões (${Math.round(score/TOTAL*100)}%). Refaça o simulado para praticar com outras perguntas.`;
+}
+$('next-btn').addEventListener('click',()=>{
+ if(!answered)return;
+ if(current<TOTAL-1){current++;renderQuestion();}
+ else showResult();
+});
+$('retry-btn').addEventListener('click',startQuiz);
+$('exit-btn').addEventListener('click',()=>{window.location.href='area-aluno.html';});
+startQuiz();
+})();
+</script>
+</body>
+</html>

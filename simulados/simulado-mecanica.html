@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>Simulado — Mecânica básica | Simu.MS</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--green:#23845b;--page:#f3f6fa;--ink:#203247;--muted:#68798b;--line:#e1e8ef;--accent:#6851a5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{background:var(--navy);color:#fff;padding:15px max(4%,calc((100% - 900px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:25px;font-weight:900}.logo span{color:#35d39a}
+.back{color:#dceaf5;text-decoration:none;font-size:13px;font-weight:750}
+main{width:min(760px,92%);margin:30px auto 55px}
+.top{background:linear-gradient(115deg,#102b46,#1769aa);color:#fff;border-radius:21px;padding:24px;margin-bottom:18px}
+.kicker{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#c9e8df;font-weight:900}
+h1{font-size:clamp(25px,5vw,34px);margin:8px 0 5px;line-height:1.15}
+.top p{margin:0;color:#e0edf6;font-size:14px}
+.progress-wrap{margin-top:20px;display:flex;align-items:center;gap:12px}
+.progress-track{height:8px;background:#ffffff35;border-radius:20px;overflow:hidden;flex:1}
+.progress-fill{height:100%;width:0;background:#35d39a;border-radius:20px;transition:width .2s}
+.progress-label{font-size:12px;font-weight:800;white-space:nowrap}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,30px);box-shadow:0 8px 26px #102b460d}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+.question{font-size:clamp(19px,3.5vw,24px);line-height:1.4;color:var(--navy);margin:22px 0}
+.answers{display:grid;gap:11px}
+.answer{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:15px;border:1.5px solid #dce5ed;border-radius:13px;background:#fff;color:var(--ink);font:inherit;line-height:1.45;cursor:pointer;transition:.15s}
+.answer:hover:not(:disabled){border-color:var(--accent);background:#f8fafc}
+.letter{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:9px;background:#edf2f7;color:var(--navy);font-size:13px;font-weight:900}
+.answer.correct{border-color:#23845b;background:#edf8f1}
+.answer.correct .letter{background:#23845b;color:#fff}
+.answer.wrong{border-color:#c94b45;background:#fff2f1}
+.answer.wrong .letter{background:#c94b45;color:#fff}
+.answer:disabled{cursor:default;opacity:1}
+.feedback{display:none;margin-top:17px;padding:14px;border-radius:12px;font-size:14px;line-height:1.55}
+.feedback.show{display:block}.feedback.good{background:#edf8f1;color:#17623f}.feedback.bad{background:#fff2f1;color:#96352f}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.btn{border:0;border-radius:11px;padding:13px 19px;background:var(--navy);color:#fff;font:inherit;font-size:13px;font-weight:850;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.secondary{background:#eaf0f5;color:var(--navy)}
+.result{text-align:center;padding:15px 5px}
+.score{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;margin:20px auto;background:#e9f6ef;color:#176b46;font-size:30px;font-weight:950;border:8px solid #cce8d9}
+.result h2{color:var(--navy);font-size:27px;margin:10px 0}
+.result p{color:var(--muted);line-height:1.6}
+.result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.small{font-size:12px;color:var(--muted);text-align:center;margin:17px 0 0}
+[hidden]{display:none!important}
+@media(max-width:520px){header{padding:13px 4%}main{margin-top:19px}.top{padding:21px;border-radius:17px}.panel{border-radius:16px}.actions{align-items:stretch}.actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="logo">Simu<span>.MS</span></div><a class="back" href="area-aluno.html">← Área do aluno</a></header>
+<main>
+<section class="top">
+<div class="kicker">🔧 · Simulado por tema</div>
+<h1>Mecânica básica</h1>
+<p>Conheça os principais sistemas e cuidados do veículo</p>
+<div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><span class="progress-label" id="progress-label">Questão 1 de 10</span></div>
+</section>
+<section class="panel" id="quiz-panel">
+<div class="meta"><span id="question-count">QUESTÃO 01 DE 10</span><span>3 alternativas · A, B ou C</span></div>
+<h2 class="question" id="question-text"></h2>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+<div class="actions"><button class="btn secondary" id="exit-btn" type="button">Sair do simulado</button><button class="btn" id="next-btn" type="button" disabled>Próxima pergunta →</button></div>
+</section>
+<section class="panel result" id="result-panel" hidden>
+<div class="kicker" style="color:var(--accent)">Simulado concluído</div>
+<div class="score" id="score-circle">0/10</div>
+<h2 id="result-title">Resultado</h2>
+<p id="result-description"></p>
+<div class="result-actions"><button class="btn" id="retry-btn" type="button">Refazer com novas perguntas</button><a class="btn secondary" href="area-aluno.html" style="text-decoration:none;display:inline-flex;align-items:center">Voltar aos simulados</a></div>
+</section>
+<p class="small">Simu.MS · Questões de estudo para preparação da prova teórica.</p>
+</main>
+<script>
+(() => {
+'use strict';
+const BANK=[["A função principal do óleo do motor é:", ["Aumentar a pressão dos pneus.", "Lubrificar peças móveis e reduzir atrito e desgaste.", "Resfriar o ar-condicionado."], 1, "O óleo lubrifica componentes internos, reduzindo atrito e ajudando a controlar o desgaste."], ["Pneus com pressão abaixo da recomendada podem:", ["Aumentar consumo e desgaste e prejudicar a estabilidade.", "Melhorar sempre a frenagem.", "Não alterar o comportamento do veículo."], 0, "A calibragem incorreta compromete segurança, consumo e vida útil dos pneus."], ["A luz vermelha de pressão do óleo acesa com o motor funcionando indica:", ["Que o tanque está cheio.", "Que o farol alto está ligado.", "Possível problema de pressão de lubrificação; pare em local seguro e desligue o motor."], 2, "A falta de pressão pode danificar rapidamente o motor; pare em segurança e verifique o problema."], ["O sistema ABS tem como função:", ["Aumentar a potência do motor.", "Evitar o travamento das rodas durante frenagens fortes.", "Substituir os pneus."], 1, "O ABS ajuda a evitar o travamento das rodas e permite manter maior controle direcional na frenagem."], ["A bateria do veículo é responsável principalmente por:", ["Fornecer energia elétrica para partida e sistemas elétricos.", "Armazenar combustível.", "Lubrificar o motor."], 0, "A bateria fornece energia para a partida e alimenta sistemas elétricos quando necessário."], ["Se a temperatura do motor subir excessivamente, o condutor deve:", ["Abrir imediatamente a tampa do reservatório quente.", "Continuar acelerando para resfriar.", "Parar em local seguro, desligar o motor e aguardar esfriar antes de verificar."], 2, "Nunca abra o sistema de arrefecimento quente; aguarde o resfriamento para evitar queimaduras."], ["A função do líquido de arrefecimento é:", ["Limpar os bancos.", "Ajudar a controlar a temperatura do motor e proteger o sistema.", "Aumentar a pressão dos pneus."], 1, "O fluido circula pelo sistema de arrefecimento e ajuda a manter a temperatura de funcionamento."], ["A profundidade mínima legal dos sulcos dos pneus, em regra, é:", ["1,6 mm.", "5 mm.", "10 mm."], 0, "O limite de desgaste dos indicadores TWI corresponde a 1,6 mm de profundidade dos sulcos."], ["O alternador tem a função de:", ["Acionar os limpadores manualmente.", "Controlar a pressão do óleo.", "Gerar energia elétrica com o motor em funcionamento e recarregar a bateria."], 2, "O alternador alimenta os sistemas elétricos e repõe a carga da bateria durante o funcionamento."], ["Se o pedal do freio ficar muito baixo ou esponjoso, pode haver:", ["Excesso de combustível.", "Problema no sistema de freios, que exige verificação imediata.", "Falha no rádio."], 1, "Alteração no pedal pode indicar ar, vazamento ou outro defeito no sistema de freios."], ["O filtro de ar do motor serve para:", ["Reter impurezas do ar que entra no motor.", "Aumentar o nível do óleo.", "Resfriar os pneus."], 0, "O filtro impede que poeira e partículas entrem no motor."], ["A função dos amortecedores é:", ["Aumentar o ruído do motor.", "Substituir as molas.", "Controlar oscilações da suspensão e ajudar a manter os pneus em contato com o solo."], 2, "Amortecedores em boas condições melhoram estabilidade, conforto e contato dos pneus com a pista."], ["A luz indicadora da bateria acesa com o motor funcionando pode indicar:", ["Que o tanque está na reserva.", "Falha no sistema de carga, como alternador ou correia.", "Que o óleo está novo."], 1, "A luz pode indicar que a bateria não está sendo carregada adequadamente."], ["A calibragem dos pneus deve ser feita:", ["Conforme a pressão indicada pelo fabricante, preferencialmente com pneus frios.", "Sempre com a pressão máxima escrita na lateral do pneu.", "Apenas quando o pneu parecer murcho."], 0, "Siga a pressão recomendada pelo fabricante do veículo e confira regularmente."], ["O sistema de escapamento tem como uma de suas funções:", ["Aumentar a aderência dos pneus.", "Armazenar água do radiador.", "Conduzir os gases da combustão e reduzir ruídos e emissões conforme seus componentes."], 2, "O escapamento conduz gases e inclui componentes que ajudam a reduzir ruído e poluentes."], ["Quando a correia dentada se rompe em um motor que a utiliza, pode ocorrer:", ["Apenas falha no rádio.", "Danos graves ao motor, dependendo do projeto.", "Aumento automático da potência."], 1, "A ruptura pode causar perda de sincronismo e danos internos em diversos motores."], ["O fluido de freio deve ser:", ["Verificado e substituído conforme orientação do fabricante.", "Misturado com óleo de motor.", "Completado com água."], 0, "O fluido deve seguir a especificação do fabricante e ser mantido no nível e condição adequados."], ["A função da embreagem em veículos com transmissão manual é:", ["Aumentar a pressão dos pneus.", "Acionar o limpador de para-brisa.", "Conectar e desconectar o motor da transmissão para permitir trocas de marcha."], 2, "A embreagem interrompe temporariamente a transmissão de força para facilitar partidas e mudanças de marcha."], ["O que pode indicar fumaça azulada saindo do escapamento?", ["Funcionamento normal em qualquer veículo.", "Possível queima de óleo lubrificante no motor.", "Falta de água no limpador."], 1, "Fumaça azulada pode indicar que o motor está queimando óleo e precisa de avaliação."], ["A manutenção preventiva deve seguir:", ["Os prazos e recomendações do manual do fabricante.", "Somente quando o veículo parar de funcionar.", "A opinião de outros motoristas, sem consultar o manual."], 0, "O manual orienta os intervalos e procedimentos adequados para cada veículo."]];
+const TOTAL=10;
+const LETTERS=['A','B','C'];
+let questions=[], current=0, score=0, answered=false;
+const $=id=>document.getElementById(id);
+function shuffle(items){
+ const a=[...items];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+function startQuiz(){
+ questions=shuffle(BANK).slice(0,TOTAL);
+ current=0;score=0;answered=false;
+ $('quiz-panel').hidden=false;$('result-panel').hidden=true;
+ renderQuestion();
+}
+function renderQuestion(){
+ answered=false;
+ const q=questions[current];
+ $('question-count').textContent=`QUESTÃO ${String(current+1).padStart(2,'0')} DE ${TOTAL}`;
+ $('progress-label').textContent=`Questão ${current+1} de ${TOTAL}`;
+ $('progress-fill').style.width=`${(current/TOTAL)*100}%`;
+ $('question-text').textContent=q[0];
+ $('answers').innerHTML='';
+ $('feedback').className='feedback';
+ $('feedback').textContent='';
+ $('next-btn').disabled=true;
+ $('next-btn').textContent=current===TOTAL-1?'Ver resultado →':'Próxima pergunta →';
+ q[1].forEach((option,index)=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='answer';
+  const letter=document.createElement('span');letter.className='letter';letter.textContent=LETTERS[index];
+  const text=document.createElement('span');text.textContent=option;
+  button.append(letter,text);
+  button.addEventListener('click',()=>selectAnswer(index));
+  $('answers').appendChild(button);
+ });
+}
+function selectAnswer(selected){
+ if(answered)return;
+ answered=true;
+ const q=questions[current], correct=q[2];
+ if(selected===correct)score++;
+ [...$('answers').children].forEach((button,index)=>{
+  button.disabled=true;
+  if(index===correct)button.classList.add('correct');
+  else if(index===selected)button.classList.add('wrong');
+ });
+ const good=selected===correct;
+ $('feedback').className='feedback show '+(good?'good':'bad');
+ $('feedback').textContent=(good?'Resposta correta! ':'Não foi dessa vez. A resposta correta é '+LETTERS[correct]+'. ')+q[3];
+ $('next-btn').disabled=false;
+}
+function showResult(){
+ $('quiz-panel').hidden=true;$('result-panel').hidden=false;
+ $('progress-fill').style.width='100%';
+ $('progress-label').textContent='Concluído';
+ $('score-circle').textContent=score+'/'+TOTAL;
+ $('result-title').textContent=score>=8?'Excelente desempenho!':score>=6?'Bom trabalho!':'Continue praticando!';
+ $('result-description').textContent=`Você acertou ${score} de ${TOTAL} questões (${Math.round(score/TOTAL*100)}%). Refaça o simulado para praticar com outras perguntas.`;
+}
+$('next-btn').addEventListener('click',()=>{
+ if(!answered)return;
+ if(current<TOTAL-1){current++;renderQuestion();}
+ else showResult();
+});
+$('retry-btn').addEventListener('click',startQuiz);
+$('exit-btn').addEventListener('click',()=>{window.location.href='area-aluno.html';});
+startQuiz();
+})();
+</script>
+</body>
+</html>
