@@ -1,35 +1,346 @@
+
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102b46"><meta name="description" content="Entrar — Simu.MS"><title>Entrar — Simu.MS</title><style>
-:root{--navy:#102b46;--blue:#1769aa;--green:#23845b;--page:#f4f7fa;--ink:#182b3b;--muted:#647587;--line:#e1e9f0}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(circle at 15% 5%,#e6f1fa 0,transparent 32%),var(--page);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center}
-main{width:min(480px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,38px);box-shadow:0 18px 48px rgba(16,43,70,.10)}
-.brand{display:inline-flex;align-items:center;gap:10px;color:var(--navy);font-weight:900;font-size:1.25rem;text-decoration:none}.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--navy));color:white;font-weight:900}
-.eyebrow{margin:27px 0 5px;color:var(--green);font-size:.76rem;font-weight:850;text-transform:uppercase;letter-spacing:.09em}h1{margin:0;color:var(--navy);font-size:clamp(1.7rem,5vw,2.1rem);line-height:1.15;letter-spacing:-.04em}.intro{margin:10px 0 23px;color:var(--muted)}
-.field{margin:15px 0}label{display:block;margin:0 0 6px;color:#263d50;font-size:.88rem;font-weight:750}input{width:100%;min-height:49px;padding:12px 14px;border:1px solid #d3dee7;border-radius:11px;background:#fff;color:var(--ink);font:inherit;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,105,170,.12)}
-button{width:100%;min-height:50px;margin-top:8px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff;font:inherit;font-weight:850;cursor:pointer}button:disabled{opacity:.65;cursor:wait}
-.links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px}.links a{color:var(--blue);font-weight:750;text-decoration:none;font-size:.9rem}.message{display:none;margin:16px 0 0;padding:12px 14px;border-radius:10px;font-size:.9rem}.message.show{display:block}.message.error{background:#fff0ef;color:#9c2d25}.message.success{background:#eaf7f0;color:#17623f}.small{margin:17px 0 0;color:var(--muted);font-size:.82rem}
-@media(max-width:420px){body{padding:14px}main{padding:23px 19px;border-radius:18px}}
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
-<body><main><a class="brand" href="index.html"><span class="brand-mark">S</span><span>Simu.MS</span></a><p class="eyebrow">Área do aluno</p><h1>Bem-vindo de volta!</h1><p class="intro">Entre com seu e-mail e senha para acessar seus cursos e sua área de aluno.</p><form id="login-form"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="Digite seu e-mail" required></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required></div><button id="submit-button" type="submit">Entrar na minha conta</button></form><div id="message" class="message" role="status" aria-live="polite"></div><div class="links"><a href="#" id="forgot-password">Esqueci minha senha</a><a href="cadastro.html">Criar uma conta</a><a href="index.html">← Voltar ao início</a></div><p class="small">Prepare-se melhor e conquiste sua CNH!</p></main><script>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<meta name="description" content="Entrar — Simu.MS">
+<title>Entrar — Simu.MS</title>
+
+<style>
+:root{
+--navy:#102b46;
+--blue:#1769aa;
+--green:#23845b;
+--page:#f4f7fa;
+--ink:#182b3b;
+--muted:#647587;
+--line:#e1e9f0
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+min-height:100vh;
+padding:24px;
+background:radial-gradient(circle at 15% 5%,#e6f1fa 0,transparent 32%),var(--page);
+color:var(--ink);
+font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+display:grid;
+place-items:center
+}
+main{
+width:min(480px,100%);
+background:#fff;
+border:1px solid var(--line);
+border-radius:22px;
+padding:clamp(22px,5vw,38px);
+box-shadow:0 18px 48px rgba(16,43,70,.10)
+}
+.brand{
+display:inline-flex;
+align-items:center;
+gap:10px;
+color:var(--navy);
+font-weight:900;
+font-size:1.25rem;
+text-decoration:none
+}
+.brand-mark{
+width:36px;
+height:36px;
+display:grid;
+place-items:center;
+border-radius:11px;
+background:linear-gradient(135deg,var(--blue),var(--navy));
+color:white;
+font-weight:900
+}
+.eyebrow{
+margin:27px 0 5px;
+color:var(--green);
+font-size:.76rem;
+font-weight:850;
+text-transform:uppercase;
+letter-spacing:.09em
+}
+h1{
+margin:0;
+color:var(--navy);
+font-size:clamp(1.7rem,5vw,2.1rem);
+line-height:1.15;
+letter-spacing:-.04em
+}
+.intro{margin:10px 0 23px;color:var(--muted)}
+.field{margin:15px 0}
+label{
+display:block;
+margin:0 0 6px;
+color:#263d50;
+font-size:.88rem;
+font-weight:750
+}
+input{
+width:100%;
+min-height:49px;
+padding:12px 14px;
+border:1px solid #d3dee7;
+border-radius:11px;
+background:#fff;
+color:var(--ink);
+font:inherit;
+outline:none
+}
+input:focus{
+border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(23,105,170,.12)
+}
+button{
+width:100%;
+min-height:50px;
+margin-top:8px;
+border:0;
+border-radius:11px;
+background:linear-gradient(135deg,var(--blue),var(--navy));
+color:#fff;
+font:inherit;
+font-weight:850;
+cursor:pointer
+}
+button:disabled{opacity:.65;cursor:wait}
+.links{
+display:flex;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap;
+margin-top:20px
+}
+.links a{
+color:var(--blue);
+font-weight:750;
+text-decoration:none;
+font-size:.9rem
+}
+.message{
+display:none;
+margin:16px 0 0;
+padding:12px 14px;
+border-radius:10px;
+font-size:.9rem
+}
+.message.show{display:block}
+.message.error{background:#fff0ef;color:#9c2d25}
+.message.success{background:#eaf7f0;color:#17623f}
+.small{margin:17px 0 0;color:var(--muted);font-size:.82rem}
+@media(max-width:420px){
+body{padding:14px}
+main{padding:23px 19px;border-radius:18px}
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+<main>
+<a class="brand" href="index.html">
+<span class="brand-mark">S</span>
+<span>Simu.MS</span>
+</a>
+
+<p class="eyebrow">Área do aluno</p>
+<h1>Bem-vindo de volta!</h1>
+<p class="intro">
+Entre com seu e-mail e senha para acessar seus cursos e sua área de aluno.
+</p>
+
+<form id="login-form">
+<div class="field">
+<label for="email">E-mail</label>
+<input
+id="email"
+type="email"
+autocomplete="email"
+placeholder="Digite seu e-mail"
+required
+>
+</div>
+
+<div class="field">
+<label for="password">Senha</label>
+<input
+id="password"
+type="password"
+autocomplete="current-password"
+placeholder="Digite sua senha"
+required
+>
+</div>
+
+<button id="submit-button" type="submit">
+Entrar na minha conta
+</button>
+</form>
+
+<div id="message" class="message" role="status" aria-live="polite"></div>
+
+<div class="links">
+<a href="#" id="forgot-password">Esqueci minha senha</a>
+<a href="cadastro.html">Criar uma conta</a>
+<a href="index.html">← Voltar ao início</a>
+</div>
+
+<p class="small">Prepare-se melhor e conquiste sua CNH!</p>
+</main>
+
+<script>
 (() => {
 'use strict';
-const SUPABASE_URL='https://ylirwapvmvjmrceizlnk.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_CbkVeeESCi8f9u3YCcr2DA_DpOSm9ec';
-const message=document.getElementById('message'),form=document.querySelector('form'),button=document.getElementById('submit-button');
-function showMessage(t,type='error'){message.textContent=t;message.className='message show '+type}
-function errorMessage(e){const m=String(e?.message||'Ocorreu um erro inesperado.');if(/invalid login credentials/i.test(m))return 'E-mail ou senha incorretos.';if(/email not confirmed/i.test(m))return 'Confirme seu e-mail antes de entrar.';if(/user already registered/i.test(m))return 'Este e-mail já possui cadastro. Faça login.';if(/password should be at least/i.test(m))return 'A senha precisa ter pelo menos 6 caracteres.';return m}
-if(!window.supabase?.createClient){showMessage('Não foi possível carregar a autenticação. Atualize a página e tente novamente.');return}
-const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
-document.getElementById('forgot-password').addEventListener('click',async()=>{
-const email=document.getElementById('email').value.trim();
-if(!email){showMessage('Digite seu e-mail no campo acima para recuperar a senha.');document.getElementById('email').focus();return}
-try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/index.html?reset=1'});if(error)throw error;showMessage('Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.','success')}catch(e){showMessage(errorMessage(e))}
-});
-form.addEventListener('submit',async e=>{
-e.preventDefault();button.disabled=true;button.textContent='Entrando...';message.className='message';
-try{const {data,error}=await client.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});if(error)throw error;if(!data.user)throw new Error('Não foi possível confirmar o acesso.');window.location.replace('index.html')}
-catch(e){showMessage(errorMessage(e));button.disabled=false;button.textContent='Entrar na minha conta'}
+const SUPABASE_URL =
+'https://ylirwapvmvjmrceizlnk.supabase.co';
+
+const SUPABASE_ANON_KEY =
+'sb_publishable_CbkVeeESCi8f9u3YCcr2DA_DpOSm9ec';
+
+const form = document.getElementById('login-form');
+const button = document.getElementById('submit-button');
+const message = document.getElementById('message');
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+const forgotButton = document.getElementById('forgot-password');
+
+let client = null;
+
+function showMessage(text, type = 'error') {
+message.textContent = text;
+message.className = 'message show ' + type;
+}
+
+function errorMessage(error) {
+const m = String(error?.message || 'Ocorreu um erro inesperado.');
+
+if (/invalid login credentials/i.test(m))
+return 'E-mail ou senha incorretos.';
+
+if (/email not confirmed/i.test(m))
+return 'Confirme seu e-mail antes de entrar.';
+
+if (/network|fetch/i.test(m))
+return 'Falha de conexão. Verifique sua internet e tente novamente.';
+
+if (/password should be at least/i.test(m))
+return 'A senha precisa ter pelo menos 6 caracteres.';
+
+return m;
+}
+
+/*
+  Inicializa o Supabase sem deixar o formulário
+  desprotegido caso a biblioteca não carregue.
+*/
+try {
+if (window.supabase?.createClient) {
+client = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_ANON_KEY
+);
+}
+} catch (error) {
+console.error('Erro ao iniciar Supabase:', error);
+}
+
+/*
+  IMPORTANTE:
+  O evento submit é registrado independentemente
+  do carregamento do Supabase.
+*/
+form.addEventListener('submit', async function(event) {
+event.preventDefault();
+event.stopPropagation();
+
+if (button.disabled) return;
+
+if (!client) {
+showMessage(
+'Não foi possível carregar a autenticação. Verifique sua conexão e atualize a página.'
+);
+return;
+}
+
+const email = emailInput.value.trim();
+const password = passwordInput.value;
+
+if (!email || !password) {
+showMessage('Preencha seu e-mail e sua senha.');
+return;
+}
+
+button.disabled = true;
+button.textContent = 'Entrando...';
+message.className = 'message';
+
+try {
+const { data, error } = await client.auth.signInWithPassword({
+email: email,
+password: password
 });
 
-</script></body></html>
+if (error) throw error;
+
+if (!data.user) {
+throw new Error('Não foi possível confirmar o acesso.');
+}
+
+showMessage('Login realizado! Redirecionando...', 'success');
+
+window.location.replace('index.html');
+
+} catch (error) {
+console.error('Erro no login:', error);
+
+showMessage(errorMessage(error));
+
+button.disabled = false;
+button.textContent = 'Entrar na minha conta';
+}
+});
+
+/* Recuperação de senha */
+forgotButton.addEventListener('click', async function(event) {
+event.preventDefault();
+
+const email = emailInput.value.trim();
+
+if (!email) {
+showMessage('Digite seu e-mail no campo acima para recuperar a senha.');
+emailInput.focus();
+return;
+}
+
+if (!client) {
+showMessage('A autenticação não está disponível. Atualize a página.');
+return;
+}
+
+try {
+const { error } = await client.auth.resetPasswordForEmail(email, {
+redirectTo: window.location.origin + '/index.html?reset=1'
+});
+
+if (error) throw error;
+
+showMessage(
+'Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.',
+'success'
+);
+
+} catch (error) {
+showMessage(errorMessage(error));
+}
+});
+
+})();
+</script>
+</body>
+</html>
